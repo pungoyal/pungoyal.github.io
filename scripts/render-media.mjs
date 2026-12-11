@@ -191,6 +191,11 @@ function deckHtml() {
             <div class="mono" style="color:${a.soft};font-weight:700;margin-bottom:10px">${esc(p.badge)}</div>
             ${p.architecture.map((line) => `<div style="margin-bottom:8px;color:#cbd5e1">› ${esc(line)}</div>`).join("")}
           </div>`;
+      const metricsStrip = p.metrics?.length
+        ? `<div class="metrics-row">${p.metrics
+            .map((m) => `<div class="m-cell"><strong>${esc(m.value)}</strong><span class="mono">${esc(m.label)}</span></div>`)
+            .join("")}</div>`
+        : "";
 
       return `
       <section class="slide" style="--accent:${a.solid}">
@@ -204,6 +209,7 @@ function deckHtml() {
           <div class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         </div>
         ${visual}
+        ${metricsStrip}
         <div class="cols">
           <div class="box">
             <div class="eyebrow">What it does</div>
@@ -287,25 +293,32 @@ function deckHtml() {
       border: 1.5px solid #2a344a; color: #f3f5f9;
     }
     .shot {
-      height: 390px; border-radius: 18px; overflow: hidden;
+      height: 350px; border-radius: 18px; overflow: hidden;
       border: 1.5px solid #2a344a; background: #0a0d14;
     }
-    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
     .code-panel {
-      height: 350px; border-radius: 18px; padding: 26px 28px;
+      height: 290px; border-radius: 18px; padding: 24px 26px;
       border: 1.5px solid #2a344a; background: #0d121d;
-      font-size: 17px; line-height: 1.48; display: flex; flex-direction: column; justify-content: center;
+      font-size: 16.5px; line-height: 1.46; display: flex; flex-direction: column; justify-content: center;
     }
+    .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .m-cell {
+      padding: 12px 16px; border-radius: 14px; background: #10141e;
+      border: 1.5px solid #263044; display: flex; flex-direction: column; gap: 3px;
+    }
+    .m-cell strong { font-size: 22px; color: #f3f5f9; }
+    .m-cell span { font-size: 12px; color: #9ca6ba; }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .box {
-      padding: 20px 22px; border-radius: 16px; background: #10141e;
+      padding: 18px 20px; border-radius: 16px; background: #10141e;
       border: 1.5px solid #263044;
     }
-    .item { margin-top: 10px; }
-    .item strong { display: block; font-size: 16.5px; color: #f3f5f9; }
-    .item span { font-size: 13.8px; line-height: 1.38; color: #a7b1c4; }
-    .prob { margin: 0 0 10px; font-size: 15px; line-height: 1.4; color: #f3f5f9; }
-    .arch { margin-top: 7px; font-size: 13.8px; line-height: 1.38; color: #a7b1c4; }
+    .item { margin-top: 9px; }
+    .item strong { display: block; font-size: 15.5px; color: #f3f5f9; }
+    .item span { font-size: 13px; line-height: 1.36; color: #a7b1c4; }
+    .prob { margin: 0 0 9px; font-size: 14px; line-height: 1.38; color: #f3f5f9; }
+    .arch { margin-top: 6px; font-size: 13px; line-height: 1.36; color: #a7b1c4; }
     .slide-foot {
       display: flex; justify-content: space-between; align-items: center;
       border-top: 1.5px dashed #2a344a; padding-top: 16px;
@@ -320,7 +333,7 @@ async function main() {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
 
   // Optimize flagship shots to fast web sizes (< 220 KB)
-  for (const name of ["alphadesk.jpg", "souvenir.jpg", "hexfield.jpg"]) {
+  for (const name of ["alphadesk.jpg", "souvenir.jpg", "hexfield.jpg", "pantry.jpg"]) {
     const file = path.join(ROOT, "assets/shots", name);
     const uri = imgDataUri(`assets/shots/${name}`);
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });

@@ -5,7 +5,7 @@
     "location": "Gurgaon, India",
     "siteUrl": "https://pungoyal.github.io",
     "tagline": "Things I build & ship.",
-    "bio": "Ontology-driven wealth & trading systems, end-to-end encrypted consumer apps, strategy games, an ad-free Android TV launcher, and self-hosted developer infrastructure — built with zero bloat and real privacy.",
+    "bio": "Ontology-driven wealth & trading systems, end-to-end encrypted consumer apps, voice-first household automation, strategy games, an ad-free Android TV launcher, and self-hosted developer infrastructure.",
     "github": "https://github.com/pungoyal",
     "orgGithub": "https://github.com/vaari-dev",
     "x": "https://x.com/pungoyal"
@@ -19,32 +19,37 @@
       "badge": "#1 Focus · Wealth & Trading Desk",
       "accent": "ember",
       "tagline": "Know what you own, what it costs you, and take risk-sized trades on your own Zerodha.",
-      "shortDesc": "Opens up Indian mutual funds company-by-company for true overlap, fee drag, and tax standing — and turns analyst Telegram/TradingView calls into risk-sized, stop-watched execution on your own Zerodha.",
+      "shortDesc": "Opens up Indian mutual funds company-by-company for true overlap, annual fee drag, and tax standing — and turns analyst Telegram/TradingView calls into risk-sized, stop-watched execution on your own Zerodha.",
       "liveUrl": "https://alphadesk.vaari.dev",
       "liveLabel": "Open live",
       "repoUrl": null,
       "repoNote": "Private repo · vaari-dev",
       "screenshot": "assets/shots/alphadesk.jpg",
-      "tags": ["Ontology · TypeScript", "Zerodha Kite", "Dual-LLM Pipeline", "Postgres"],
+      "tags": ["Ontology · TypeScript", "Zerodha Kite", "Dual-LLM Verification", "Postgres"],
+      "metrics": [
+        { "value": "2-model", "label": "Independent post consensus" },
+        { "value": "08:35 IST", "label": "Pre-open pulse brief" },
+        { "value": "4-step", "label": "Broker trust ladder" }
+      ],
       "problem": "Indian investors rarely see hidden stock overlap or annual rupee fee drag across mutual funds, while active traders lose money to unverified Telegram tips, arbitrary position sizing, and unwatched stops.",
       "features": [
         {
-          "title": "Mutual fund look-through",
-          "body": "Reads your linked Zerodha account and monthly AMC disclosures to reveal true company exposure across funds, hidden overlap, rupee fee savings on Direct plans, fund rankings, and financial-year tax standing."
+          "title": "Mutual fund look-through & tax clarity",
+          "body": "Reads your linked Zerodha account and monthly AMC disclosures to expose true company concentration across funds, equity overlap, annual Direct-plan fee savings, peer rankings, monthly fund-manager buys/sells by share count, and financial-year tax harvesting."
         },
         {
-          "title": "Risk-sized call execution",
-          "body": "Ingests analyst Telegram posts and TradingView alerts through dual-LLM consensus, sizes every trade to your exact rupee risk budget, and places one-tap or book-by-book autopilot orders on your own broker."
+          "title": "Risk-sized call execution & R-scored analysts",
+          "body": "Ingests analyst Telegram posts and TradingView alerts, ranks analysts by lower-confidence-bound average R (never raw streaks), sizes every position to your exact rupee risk budget, and places one-tap or per-book autopilot orders on your own broker."
         },
         {
-          "title": "Candle-close stops & morning pulse",
-          "body": "Fires stops on candle closes (never wicks) with broker-side backstop orders, prices overnight gap-cover options, tracks analyst records in R, and sends an 08:35 IST pre-open brief only when something touches you."
+          "title": "Candle-close stops, gap cover & morning pulse",
+          "body": "Fires stops on candle closes (never wicks) with broker-side backstop orders, prices overnight gap-cover options before market shuts, calculates F&O rollover spreads, and sends an 08:35 IST brief only when something actually touches your book."
         }
       ],
       "architecture": [
-        "Ontology-first architecture: recommendations, positions, orders, books, and members are strictly typed domain objects with a single audited action write path.",
-        "Dual-model verification checks every analyst post independently before filing, backed by a custom @pungoyal/kite-cli broker adapter and an 08:35 IST scheduled job engine on pg-boss + Postgres.",
-        "Invite-only live console at alphadesk.vaari.dev: never holds funds, never moves money without explicit confirmation or per-book autopilot, and never adds investment advice."
+        "Ontology-first core: recommendations, positions, orders, books, and members are closed domain objects mutated through a single audited action path.",
+        "Dual-LLM consensus verifies every analyst post independently against open calls before filing; anything ambiguous drops to Drafts with a reason.",
+        "Strict 4-step control ladder (Signed in → Broker linked read-only → Confirm per order → Book-by-book autopilot) powered by @pungoyal/kite-cli, pg-boss, and Postgres — never holds funds or gives advice."
       ]
     },
     {
@@ -55,31 +60,36 @@
       "badge": "E2EE Consumer Web App",
       "accent": "gold",
       "tagline": "The private app for the friend trip that actually happens.",
-      "shortDesc": "End-to-end encrypted group predictions with play-money stamps, multi-currency split bills, and a two-way street interpreter across 21 destinations.",
+      "shortDesc": "End-to-end encrypted group predictions with play-money stamps, multi-currency split bills collapsed into fewest transfers, and a two-way street interpreter across 21 destinations.",
       "liveUrl": "https://souvenir.vaari.dev",
       "liveLabel": "Open live",
       "repoUrl": "https://github.com/pungoyal/souvenir",
       "screenshot": "assets/shots/souvenir.jpg",
       "tags": ["AES-256-GCM", "WebAuthn Passkeys", "Next.js 16"],
+      "metrics": [
+        { "value": "0 bytes", "label": "Server plaintext stored" },
+        { "value": "21", "label": "Destinations & FX pairs" },
+        { "value": "1 link", "label": "Passkey join, no email" }
+      ],
       "problem": "Friend trips stall in 400-message chats over who is actually committing, get awkward over multi-currency bills, and hit language walls on the street.",
       "features": [
         {
-          "title": "Call it",
-          "body": "Turns group banter into zero-sum, play-money stamp predictions with shareable die-cut verdict cards and a season recap."
+          "title": "Call it — zero-sum trip predictions",
+          "body": "Turns group banter into play-money stamp calls with an infinite bank, per-call exposure caps, shareable die-cut verdict cards, rivalries, and an end-of-trip season recap."
         },
         {
-          "title": "Split it",
-          "body": "Multi-currency bill ledger that collapses trip expenses into the fewest home-currency transfers using transparent daily FX."
+          "title": "Split it — multi-currency bill settlement",
+          "body": "Logs shared expenses in home and destination currencies, applies daily FX rates plus a transparent 5% forex surcharge, and computes the fewest possible home-currency transfers."
         },
         {
-          "title": "Say it",
-          "body": "Two-way street interpreter across 21 destinations with an offline phrasebook built one tap at a time."
+          "title": "Say it — outward street interpreter",
+          "body": "Tap either side to translate live speech across 21 destinations with polite speaker-particle toggles (like Thai ครับ/ค่ะ) and an offline phrasebook kept one tap at a time — zero conversation transcripts stored."
         }
       ],
       "architecture": [
-        "Zero-knowledge E2EE: every call, bill, comment, and saved phrase is AES-256-GCM sealed on the phone and replayed locally — zero plaintext on the server.",
-        "Dependency-free WebAuthn passkeys (node:crypto) with PRF-encrypted keyring backups — friends join via one invite link with no email or app store download.",
-        "Next.js 16, React 19, Postgres, Drizzle, Tailwind CSS 4, and Sigstore-attested ARM64 Docker deploys."
+        "True zero-knowledge E2EE: every call, bill, reaction, and kept phrase is AES-256-GCM sealed on the phone into an append-only event log; rules replay locally on every device.",
+        "Dependency-free WebAuthn passkeys (node:crypto) with PRF-encrypted keyring backups and key rotation wrapped to member keys announced inside the encrypted log.",
+        "Next.js 16, React 19, Postgres, Drizzle, Tailwind CSS 4, Flighty × Apple Wallet responsive workspace, and Sigstore-attested ARM64 Docker deploys."
       ]
     },
     {
@@ -90,30 +100,35 @@
       "badge": "Multiplayer Strategy Game",
       "accent": "cobalt",
       "tagline": "3–6 player hex settling & trading strategy game with beam-search bots and a live coach.",
-      "shortDesc": "Illustrated daylight atlas board, varied AI opponents that trade and search moves ahead, per-decision coaching, replays, and multiplayer — zero runtime dependencies.",
+      "shortDesc": "Illustrated daylight atlas board, varied AI opponents that trade and search moves ahead, per-decision coaching, branching replays, and multiplayer — zero runtime dependencies.",
       "liveUrl": "https://hex.vaari.dev",
       "liveLabel": "Play live",
       "repoUrl": "https://github.com/pungoyal/hexfield",
       "screenshot": "assets/shots/hexfield.jpg",
       "tags": ["Zero-dep Python", "Vanilla Web", "Beam-Search AI"],
-      "problem": "Most digital board games are cluttered with ads, weak bots that never trade, or zero feedback on why you actually lost a game.",
+      "metrics": [
+        { "value": "0", "label": "Runtime dependencies" },
+        { "value": "3–6", "label": "Players + live coach" },
+        { "value": "22", "label": "Bundled Retina atlas tiles" }
+      ],
+      "problem": "Most digital board games are cluttered with ads, weak bots that never negotiate trades, or zero feedback explaining why a decision cost you the game.",
       "features": [
         {
-          "title": "Strong, fair bots",
-          "body": "Beam-search turn planning, multi-trade negotiation, distinct play styles, and OS CSPRNG dice — bots see only public information."
+          "title": "Strong, fair bots that trade",
+          "body": "Beam-search turn planning, multi-trade negotiation, exact wins-this-turn detection, distinct play styles, and OS CSPRNG dice — bots track only public cards and never peek at hands."
         },
         {
-          "title": "Built-in live coach",
-          "body": "Board-highlighted hints, per-decision reviews scored in fame equivalents, end-of-game miss reports, and cross-game accuracy tracking."
+          "title": "Built-in coach & miss reports",
+          "body": "Board-highlighted hints, income-impact previews on hover, per-decision reviews scored in fame equivalents, end-of-game miss reports, and cross-game accuracy stats."
         },
         {
-          "title": "Illustrated daylight atlas",
-          "body": "SVG hex board with 22 locally bundled Retina illustrations, full undo/replays, terminal & browser UIs, and passkey multiplayer."
+          "title": "Daylight atlas, terminal & multiplayer",
+          "body": "SVG hex board with 22 locally bundled Retina WebP illustrations, full undo and branching replays, keyboard-first shortcuts with colour-blind Marks, a 256-colour terminal UI, and passkey multiplayer."
         }
       ],
       "architecture": [
-        "Pure Python 3.11+ standard library backend with zero runtime dependencies and a plain HTML/CSS/JS frontend with no build step.",
-        "Per-player hidden-card trackers ensure neither bots nor the coach ever peek at private hands.",
+        "Pure Python 3.11+ standard-library backend with zero runtime dependencies and a plain HTML/CSS/JS frontend with zero build step or external webfonts.",
+        "Adaptive 3-tier cockpit (wide-monitor 3-column desk, laptop table + study drawer, one-screen mobile) with automatic resume on reload or server restart.",
         "Runs identically as a local CLI/web game, LAN table, or self-hosted multiplayer server at hex.vaari.dev."
       ]
     },
@@ -125,31 +140,36 @@
       "badge": "Android TV · ~150 KB",
       "accent": "gold",
       "tagline": "A calm, private, ad-free home screen for Android TV and Google TV.",
-      "shortDesc": "Replaces sponsored TV home screens with a 4-app dock, live weather & India CPCB AQI, hand-drawn Indian festival scenes, and family birthdays — in ~150 KB.",
+      "shortDesc": "Replaces sponsored TV home screens with a fixed 4-app dock, live weather & 36-hour India CPCB AQI, 18+ hand-drawn Indian festival scenes, and family birthdays — in ~150 KB.",
       "liveUrl": "https://vaari-dev.github.io/aangan/",
       "liveLabel": "Visit site",
       "repoUrl": "https://github.com/vaari-dev/aangan",
       "screenshot": "assets/shots/aangan-diwali.jpg",
-      "tags": ["Java", "~150 KB APK", "Zero Tracking"],
-      "problem": "Modern Android TV and Google TV home screens hijack your living room with auto-playing ads, shifting app rows, and constant telemetry.",
+      "tags": ["Pure Java", "~150 KB APK", "Zero Tracking"],
+      "metrics": [
+        { "value": "~150 KB", "label": "Pure Java APK size" },
+        { "value": "18+", "label": "Hand-drawn festival scenes" },
+        { "value": "0", "label": "Ads, accounts or trackers" }
+      ],
+      "problem": "Modern Android TV and Google TV home screens hijack your living room with auto-playing ads, shifting app rows, and constant background telemetry.",
       "features": [
         {
-          "title": "Your 4-app dock",
-          "body": "Four favourite apps that never rearrange themselves, plus a clean app grid configured from your phone via QR code."
+          "title": "Fixed 4-app dock & phone QR setup",
+          "body": "Four favourite apps that never rearrange themselves, plus a clean app grid — scan a QR code from your phone on the same Wi-Fi to configure cities, dock, festivals, and family dates without remote typing."
         },
         {
-          "title": "Weather & India CPCB AQI",
-          "body": "Live sky conditions, UV, sunrise/sunset, a 36-hour air-quality trend against safe limits, and the best window to air out the house."
+          "title": "Sky outside & 36-hour India CPCB AQI",
+          "body": "Live weather, UV, sunrise/sunset, moon phase, a 36-hour air-quality trend plotted against safe limits, and the best time window to air out the house."
         },
         {
-          "title": "Festivals & family days",
-          "body": "Countdowns and hand-drawn scenes for 18+ Indian festivals (Diwali diyas, Holi gulal, Karwa Chauth) plus family birthdays in English or Hindi."
+          "title": "Indian festivals & family celebrations",
+          "body": "Countdowns and hand-drawn scenes for Diwali (diyas, rangoli, fireworks), Holi (gulal), Karwa Chauth (moon through chalni), Eid, Christmas, and 13 more — plus named birthday & anniversary greetings in English or Hindi."
         }
       ],
       "architecture": [
-        "Pure Java Android TV APK weighing ~150 KB with zero ads, zero analytics, zero accounts, and no location permission required.",
-        "Phone-paired local QR setup so configuring cities, festivals, and family dates never requires typing on a TV remote.",
-        "Open source under vaari-dev with automated CI builds and OpenSSF Scorecard security checks."
+        "Pure Java Android TV APK weighing ~150 KB with zero ads, zero analytics, zero accounts, and no location permission — uses zero CPU on ordinary days.",
+        "TV serves the phone configuration page itself on LAN only while Settings is open, behind a fresh one-time secret, with local backup export/import for migrating TVs.",
+        "Tested across Sony Bravia and Android TV 9 through Google TV 16, open source under vaari-dev with CI builds and OpenSSF Scorecard checks."
       ]
     },
     {
@@ -160,66 +180,76 @@
       "badge": "Rust WebAssembly Trainer",
       "accent": "emerald",
       "tagline": "A heads-up No-Limit Hold'em trainer that runs 100% client-side in your browser.",
-      "shortDesc": "Face four mystery home-game archetypes while a live strategy coach prices every option, reveals likely hand grids, and drills your costliest mistakes.",
+      "shortDesc": "Face four hidden home-game archetypes while a Bayesian coach maps their 169-hand range, quizzes your reads before you act, prices every bet in BB, and drills your costliest leaks.",
       "liveUrl": "https://pungoyal.github.io/poker/",
       "liveLabel": "Play live",
       "repoUrl": "https://github.com/pungoyal/poker",
       "screenshot": "assets/shots/poker.jpg",
       "tags": ["Rust", "WebAssembly", "100% Offline"],
+      "metrics": [
+        { "value": "100%", "label": "Offline Rust WASM" },
+        { "value": "169", "label": "Live Bayesian hand grid" },
+        { "value": "4", "label": "Mystery home-game styles" }
+      ],
       "problem": "Poker solvers are expensive, opaque desktop tools that teach abstract theory instead of helping you read and exploit real home-game players.",
       "features": [
         {
-          "title": "Mystery home-game opponents",
-          "body": "Play against a hidden regular, calling station, nit, or maniac — read their leaks from live stats and identify them at session end."
+          "title": "Mystery home-game archetypes",
+          "body": "Play against a hidden regular, calling station, nit, or maniac — read their leaks from live raise/fold/call stats, adjust mid-session, and identify them when the session ends."
         },
         {
-          "title": "Real-time decision coach",
-          "body": "Asks a quick read question before you act, then prices every bet size and check in big blinds with a visual opponent hand range grid."
+          "title": "Adaptive Socratic coach & 169-hand grid",
+          "body": "Before you act, teach mode quizzes the exact skill you miss most (range reading, equity, pot odds, outs, fold equity), then prices every fold, check, call, and bet size in big blinds."
         },
         {
-          "title": "Leak tracking & drills",
-          "body": "Tracks EV lost across sessions and replays your costliest hands as focused practice drills — on laptop or phone."
+          "title": "Cross-session leak drills & optional Claude tutor",
+          "body": "Saves hands locally, surfaces your costliest recurring mistakes as one-tap practice drills, and optionally lets Claude explain reviews using only the engine's exact math."
         }
       ],
       "architecture": [
-        "Deterministic Rust rules engine, fast hand evaluator, opponent models, and EV coach compiled to WebAssembly.",
-        "Ships as a static web page that runs offline on any laptop or phone — zero server compute, hands never leave your device.",
+        "Deterministic Rust rules engine, fast hand evaluator, Bayesian opponent-range inference, and EV coach compiled to WebAssembly.",
+        "Ships as a static offline-capable web app with mid-hand resume and seeded hand verification — zero server compute, hands never leave your device.",
         "Dual-licensed MIT/Apache-2.0 with full Rust test suite and replayable hand histories."
       ]
     },
     {
       "slug": "pantry",
       "name": "Pantry",
-      "category": "tools",
-      "tier": "secondary",
+      "category": "consumer",
+      "tier": "flagship",
       "badge": "Telegram Voice → Zepto",
-      "accent": "ember",
-      "tagline": "Order groceries from Zepto with a Telegram voice note.",
-      "shortDesc": "Send a voice note like \"bread aur do anda\" on Telegram: Whisper transcribes, Claude builds the basket, and Zepto's MCP places the order safely.",
+      "accent": "emerald",
+      "tagline": "Say it. It’s ordered — voice-first Zepto groceries for Indian families on Telegram.",
+      "shortDesc": "Send a Hinglish voice note like \"bread aur do anda\" on Telegram: Pantry knows your brands, batches the whole family's basket, verifies every bill line-by-line, and orders safely from Zepto.",
       "liveUrl": "https://vaari-dev.github.io/pantry/",
       "liveLabel": "Visit site",
       "repoUrl": "https://github.com/vaari-dev/pantry",
-      "snippetKind": "pantry",
-      "tags": ["Python", "Whisper + Claude", "Zepto MCP"],
-      "problem": "Ordering daily essentials takes 15 taps of browsing and cart-tweaking when all you want to say is what ran out in the kitchen.",
+      "screenshot": "assets/shots/pantry.jpg",
+      "tags": ["Python", "Local Whisper + Claude", "Zepto MCP"],
+      "metrics": [
+        { "value": "Hinglish", "label": "Voice or text ordering" },
+        { "value": "100%", "label": "Line-by-line bill check" },
+        { "value": "0", "label": "Cards stored or silent retries" }
+      ],
+      "problem": "Restocking daily kitchen essentials takes 15 taps of scrolling sponsored rows and tweaking carts when everyone at home just wants to say what ran out.",
       "features": [
         {
-          "title": "Natural Hinglish voice notes",
-          "body": "Speak naturally on Telegram — handles bilingual voice notes, quick basket edits, and family household preferences."
+          "title": "Speaks Hinglish & optimizes pack sizes",
+          "body": "Handles natural voice notes and edits (\"aadha kilo paneer\", \"bread hata do\", \"office pe bhej do\"), learns your preferred brands after one pick, buys the cheapest pack-size mix, and suggests staples with /usual."
         },
         {
-          "title": "End-to-end Zepto MCP flow",
-          "body": "Whisper transcribes voice to text, Claude resolves items and cart edits, and Zepto's MCP server handles search, cart, bill, and order."
+          "title": "One shared family basket with guardrails",
+          "body": "Everyone at home adds items from their own phone into one shared basket with a short hold window to catch forgotten items, while one person controls the daily spend cap."
         },
         {
-          "title": "Idempotent order safety",
-          "body": "Every order is recorded before placement and verified in Zepto's history so an interrupted order is reported, never silently retried."
+          "title": "Bill verification & idempotent checkout",
+          "body": "Checks every item, quantity, saved address, and daily limit before paying from your Zepto wallet or cash on delivery (never a card) — interrupted orders are verified in history and never silently duplicated."
         }
       ],
       "architecture": [
-        "Python service under vaari-dev tested with pytest and linted with Ruff; documentation site verifies consistency against code at build time.",
-        "Structured Loki logs track service health without ever logging private message text.",
-        "Automated GitHub Actions deploy with clean bot token migration and operational health checks."
+        "Local server-side Whisper transcribes voice notes and deletes audio immediately; Claude parses intents and edits; Zepto's MCP server executes search, cart, bill check, and checkout.",
+        "Pre-write order ledger guarantees idempotency; structured Loki logs monitor service health without ever logging private message text.",
+        "Python service under vaari-dev tested with pytest and Ruff — its static site build script automatically fails CI if documentation disagrees with code."
       ]
     },
     {
@@ -229,32 +259,37 @@
       "tier": "secondary",
       "badge": "CLI · TS SDK · MCP",
       "accent": "emerald",
-      "tagline": "Unofficial, safety-first CLI and TypeScript library for the Zerodha Kite Connect v3 API.",
-      "shortDesc": "Check holdings, stream live quotes, and place orders from the terminal or MCP — with OS keyring secrets, --dry-run previews, and mandatory confirmations.",
+      "tagline": "Unofficial, safety-first CLI, TypeScript SDK, and MCP server for Zerodha Kite Connect v3.",
+      "shortDesc": "Inspect holdings, stream live quotes, and place orders from shell, code, or MCP — with OS keyring secrets, --dry-run previews, per-order caps, and mandatory confirmations.",
       "liveUrl": "https://pungoyal.github.io/kite-cli/",
       "liveLabel": "Read docs",
       "repoUrl": "https://github.com/pungoyal/kite-cli",
       "snippetKind": "kite",
       "tags": ["TypeScript", "MCP Server", "npm OIDC"],
+      "metrics": [
+        { "value": "~10", "label": "CI-enforced direct deps" },
+        { "value": "3-in-1", "label": "CLI · TS SDK · MCP" },
+        { "value": "0", "label": "Blind order retries" }
+      ],
       "problem": "Unofficial trading scripts routinely leak API secrets in logs, blindly retry ambiguous order timeouts, and execute real-money trades without guardrails.",
       "features": [
         {
           "title": "Never silently moves money",
-          "body": "Every order command supports --dry-run and requires confirmation on the resolved contract, lot size, and computed rupee value."
+          "body": "Built-in kill switch, per-order value caps, --dry-run previews, and non-bypassable confirmations showing the resolved contract, lot size, and computed rupee value."
         },
         {
           "title": "No blind write retries",
-          "body": "Tags every order and reconciles against the orderbook on timeout instead of risking duplicate executions."
+          "body": "Because Kite lacks idempotency keys, every order carries a unique tag and reconciles against the orderbook on timeout instead of risking duplicate fills."
         },
         {
-          "title": "Scriptable JSON & MCP",
-          "body": "Clean terminal tables, jq-friendly JSON output, live quote streaming, a TypeScript library API (used in AlphaDesk), and a built-in MCP server."
+          "title": "Scriptable JSON, TS library & MCP",
+          "body": "Clean terminal tables, jq-friendly --json stdout, live WebSocket quote streaming, an exported TypeScript client (powering AlphaDesk), and a built-in MCP server."
         }
       ],
       "architecture": [
-        "Secrets stay in the OS keyring (or encrypted file), are rejected as CLI args, and are proven scrubbed from logs/errors by unit tests.",
-        "Published strictly from CI via npm Trusted Publishing (OIDC provenance) with an enforced ~10 direct dependency budget and OpenSSF Scorecard.",
-        "Independent open-source project; not affiliated with or endorsed by Zerodha."
+        "Secrets stay in the OS keyring (or encrypted store), are rejected as CLI arguments, and are proven scrubbed from logs, errors, and stack traces by unit tests.",
+        "Published exclusively from CI via npm Trusted Publishing (OIDC provenance, verifiable with npm audit signatures) with an enforced ~10 direct dependency budget and OpenSSF Scorecard.",
+        "Independent MIT-licensed open-source project; not affiliated with or endorsed by Zerodha."
       ]
     },
     {
@@ -265,31 +300,36 @@
       "badge": "Docker HTTPS Infra",
       "accent": "cobalt",
       "tagline": "HTTPS and hardened security headers for every app on your Docker server in four lines.",
-      "shortDesc": "Add a 4-line site file and push: GitHub Actions validates and deploys automatic TLS certificates and hardened headers on Caddy with zero exposed host ports.",
+      "shortDesc": "Keep one 4-line site file per app in a private repo and push: GitHub Actions validates the Caddy config and deploys automatic TLS + hardened headers with zero exposed host ports.",
       "liveUrl": "https://pungoyal.github.io/caddy-edge/",
       "liveLabel": "Read docs",
       "repoUrl": "https://github.com/pungoyal/caddy-edge",
       "snippetKind": "caddy",
       "tags": ["Caddy", "Docker", "GitHub Actions"],
-      "problem": "Self-hosting multiple apps on one Linux box usually turns into fragile hand-edited Nginx configs, port collisions, and broken renewals.",
+      "metrics": [
+        { "value": "4 lines", "label": "Config per hosted app" },
+        { "value": "0", "label": "Exposed app host ports" },
+        { "value": "100%", "label": "CI-validated reloads" }
+      ],
+      "problem": "Self-hosting multiple apps on one Linux box usually turns into fragile hand-edited Nginx configs, port collisions, and broken certificate renewals.",
       "features": [
         {
-          "title": "Four lines per app",
-          "body": "Import hardened security headers and point to your container's internal service name — automatic TLS certificates out of the box."
+          "title": "Four lines per app, auto TLS",
+          "body": "Import hardened security headers (CSP, HSTS, frame & referrer policies) and point directly to your container's internal Docker service name."
         },
         {
           "title": "Zero exposed host ports",
-          "body": "Apps join a shared Docker network with no host ports published, eliminating port clashes across projects on the same server."
+          "body": "Apps join a single external Docker network with no ports: bindings at all, eliminating port clashes and accidental LAN/internet exposure across projects."
         },
         {
-          "title": "Config-checked deploys",
-          "body": "Every push validates the Caddy configuration before reloading so a typo never takes live sites down."
+          "title": "Config-checked atomic deploys",
+          "body": "Every push validates the full Caddy configuration in CI before deploying over SSH so a typo never takes live sites down."
         }
       ],
       "architecture": [
-        "Powers production routing for AlphaDesk, Souvenir, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
-        "Reusable GitHub Actions workflows separate private site definitions from the hardened Caddy runtime.",
-        "MIT-licensed, minimal shell & Caddyfile foundation audited in CI."
+        "Powers production ingress for AlphaDesk, Souvenir, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
+        "Reusable GitHub Actions workflows cleanly separate your private site-files repository (hostnames & server) from the public hardened Caddy runtime.",
+        "MIT-licensed, minimal Caddyfile & shell foundation audited continuously in CI."
       ]
     },
     {
@@ -300,32 +340,37 @@
       "badge": "Loki · Grafana · Agent MCP",
       "accent": "emerald",
       "tagline": "Zero-change Docker log aggregation with a read-only MCP endpoint for coding agents.",
-      "shortDesc": "Loki, Alloy, and Grafana tuned for a single ARM64 Docker host — collects every container straight from the Docker socket and exposes 6 read-only LogQL tools to AI agents over MCP.",
+      "shortDesc": "Loki, Alloy, and Grafana tuned for a single ARM64 Docker host — tails every container straight from the Docker socket and exposes 6 read-only LogQL tools to AI agents over MCP.",
       "liveUrl": null,
       "liveLabel": null,
       "repoUrl": null,
       "repoNote": "Private infra · vaari-dev",
       "snippetKind": "logging",
       "tags": ["Loki + Alloy", "Grafana MCP", "ARM64 Docker"],
+      "metrics": [
+        { "value": "0", "label": "App code changes needed" },
+        { "value": "6", "label": "Read-only agent MCP tools" },
+        { "value": "Dual-auth", "label": "Token + Origin + SSRF guard" }
+      ],
       "problem": "Debugging self-hosted containers usually means SSH-ing into a VM and grepping ephemeral stdout, while giving AI coding agents direct SSH access is unsafe.",
       "features": [
         {
           "title": "Zero app changes",
-          "body": "Grafana Alloy tails every container through the Docker socket, automatically indexing compose project, service name, and detected log level."
+          "body": "Grafana Alloy discovers and tails every container through docker.sock, indexing compose_project, service_name, container metadata, and Loki's detected_level automatically."
         },
         {
-          "title": "Read-only MCP for agents",
-          "body": "Serves the six read-only Loki tools of mcp-grafana so coding agents can inspect production errors and patterns immediately after a deploy."
+          "title": "Read-only MCP for coding agents",
+          "body": "Exposes the six read-only Loki tools of mcp-grafana so coding agents can inspect live production errors, stats, and log patterns immediately after every deploy."
         },
         {
-          "title": "Defense-in-depth access",
-          "body": "Dual-header auth (shared gate + per-agent Grafana Viewer token), Origin-header rejection against browser requests, and SSRF header stripping at the edge."
+          "title": "Defense-in-depth access controls",
+          "body": "Enforces dual-header auth (shared bearer gate + per-agent Grafana Viewer token), rejects browser Origin headers with 403, and strips X-Grafana-URL at Caddy Edge against SSRF."
         }
       ],
       "architecture": [
-        "Runs Loki, Alloy, Grafana, and mcp-grafana on an ARM64 Linux host behind Caddy Edge with bounded Docker JSON log rotation.",
-        "Deploy workflow validates every secret and configuration file before rolling out over SSH and fails fast if any container comes up unhealthy.",
-        "Powers post-deploy production verification for AlphaDesk, Souvenir, Hexfield, and Pantry."
+        "Runs Loki, Alloy, Grafana, and mcp-grafana on an ARM64 Linux host behind Caddy Edge with bounded Docker JSON log rotation and opt-out container labels.",
+        "CI deploy workflow validates every secret and config before rolling out over SSH and fails fast if any container does not come up healthy.",
+        "Powers post-deploy production sanity checks across AlphaDesk, Souvenir, Hexfield, and Pantry."
       ]
     }
   ]
