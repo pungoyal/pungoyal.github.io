@@ -178,7 +178,7 @@ function renderIndex() {
           </div>
           <div class="card-actions">
             <a href="${esc(p.liveUrl)}" class="btn ${btnClass}">${esc(p.liveLabel)} →</a>
-            <a href="./${esc(p.slug)}/" class="btn btn-line">1-slide brief</a>
+            <a href="./p/${esc(p.slug)}/" class="btn btn-line">1-slide brief</a>
           </div>
         </div>
       </article>`;
@@ -201,7 +201,7 @@ function renderIndex() {
           </div>
           <div class="card-actions">
             <a href="${esc(p.liveUrl)}" class="btn btn-sm btn-cobalt">${esc(p.liveLabel)} →</a>
-            <a href="./${esc(p.slug)}/" class="btn btn-sm btn-line">1-slide brief</a>
+            <a href="./p/${esc(p.slug)}/" class="btn btn-sm btn-line">1-slide brief</a>
           </div>
         </div>
       </article>`,
@@ -291,13 +291,13 @@ function renderIndex() {
 function renderBrief(p, index) {
   const prev = products[(index - 1 + products.length) % products.length];
   const next = products[(index + 1) % products.length];
-  const pageUrl = `${owner.siteUrl}/${p.slug}/`;
+  const pageUrl = `${owner.siteUrl}/p/${p.slug}/`;
   const ogImg = `${owner.siteUrl}/og/${p.slug}.png?${OG_VERSION}`;
   const title = `${p.name} — ${owner.name}`;
   const waText = encodeURIComponent(`${p.name} — ${p.tagline}\n${pageUrl}`);
 
   const visual = p.screenshot
-    ? `<div class="brief-shot"><img src="../${esc(p.screenshot)}" alt="${esc(p.name)} screenshot" width="1280" height="800" /></div>`
+    ? `<div class="brief-shot"><img src="../../${esc(p.screenshot)}" alt="${esc(p.name)} screenshot" width="1280" height="800" /></div>`
     : snippetHtml(p.snippetKind);
 
   return `<!doctype html>
@@ -324,9 +324,9 @@ function renderBrief(p, index) {
   ${themeBootstrap()}
 </head>
 <body>
-  ${topbar("../")}
+  ${topbar("../../")}
   <main class="wrap brief-wrap">
-    <a href="../" class="back-link">← All ${products.length} shipped products</a>
+    <a href="../../" class="back-link">← All ${products.length} shipped products</a>
 
     <section class="brief-hero card-accent-${esc(p.accent)}">
       <div>
@@ -373,7 +373,7 @@ function renderBrief(p, index) {
       <a href="../${esc(next.slug)}/" class="btn btn-sm btn-line">${esc(next.name)} →</a>
     </nav>
   </main>
-  ${footer("../")}
+  ${footer("../../")}
   ${themeScript()}
 </body>
 </html>`;
@@ -392,7 +392,7 @@ function build() {
   fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
 
   for (const [i, p] of products.entries()) {
-    const dir = path.join(DIST, p.slug);
+    const dir = path.join(DIST, "p", p.slug);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), renderBrief(p, i));
   }
