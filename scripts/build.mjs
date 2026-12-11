@@ -121,7 +121,7 @@ function topbar(prefix = "") {
         <a href="${esc(owner.x)}">X</a>
       </nav>
       <div class="top-actions">
-        <a href="${prefix}deck.pdf" class="btn btn-sm btn-emerald-outline" title="Download 4:5 mobile PDF portfolio for WhatsApp">
+        <a href="${prefix}deck.pdf?v=2" class="btn btn-sm btn-emerald-outline" title="Download 4:5 mobile PDF portfolio for WhatsApp">
           PDF Deck
         </a>
         <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
@@ -144,7 +144,7 @@ function footer(prefix = "") {
         <a href="${esc(owner.github)}">GitHub</a>
         <a href="${esc(owner.orgGithub)}">vaari-dev</a>
         <a href="${esc(owner.x)}">X</a>
-        <a href="${prefix}deck.pdf">4:5 PDF Deck</a>
+        <a href="${prefix}deck.pdf?v=2">4:5 PDF Deck</a>
         <a href="https://wa.me/?text=${waText}">Share on WhatsApp</a>
       </div>
     </div>
@@ -247,7 +247,7 @@ function renderIndex() {
           <button type="button" class="filter-pill" data-filter="consumer" aria-pressed="false">Consumer &amp; Games (${flagships.length})</button>
           <button type="button" class="filter-pill" data-filter="tools" aria-pressed="false">Tools &amp; Infra (${secondary.length})</button>
         </div>
-        <a href="deck.pdf" class="btn btn-sm btn-line desktop-only">↓ Download 4:5 PDF for WhatsApp</a>
+        <a href="deck.pdf?v=2" class="btn btn-sm btn-line desktop-only">↓ Download 4:5 PDF for WhatsApp</a>
       </div>
     </section>
 

@@ -171,9 +171,9 @@ function deckHtml() {
           </div>`;
 
       return `
-      <section class="slide" style="--glow:${a.glow};--accent:${a.soft}">
+      <section class="slide" style="--accent:${a.solid}">
         <div class="top-row">
-          <span class="pill" style="color:${a.soft};border-color:${a.glow}">${String(idx + 1).padStart(2, "0")} / ${String(products.length).padStart(2, "0")} · ${esc(p.badge)}</span>
+          <span class="pill" style="color:${a.soft};border-color:${a.solid}">${String(idx + 1).padStart(2, "0")} / ${String(products.length).padStart(2, "0")} · ${esc(p.badge)}</span>
           <a class="mono link-pill" href="${esc(p.liveUrl)}">${esc(p.liveUrl.replace("https://", ""))} ↗</a>
         </div>
         <div class="head-block">
@@ -201,45 +201,51 @@ function deckHtml() {
     })
     .join("");
 
-  return `<!doctype html><html><head><meta charset="utf-8"/><style>
+  return `<!doctype html><html><head><meta charset="utf-8"/>
+  <style>
     @page { size: 1080px 1350px; margin: 0; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #07090e; color: #f3f5f9; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    html, body {
+      margin: 0; padding: 0; height: auto; overflow: visible;
+      background: #07090e; color: #f3f5f9;
+      font-family: "DejaVu Sans", system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, .mini-tile strong { font-family: "DejaVu Sans", system-ui, sans-serif; }
     a { color: inherit; text-decoration: none; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .mono { font-family: "DejaVu Sans Mono", ui-monospace, monospace; }
     .muted { color: #9ca6ba; }
+    /* Opaque fills only (no CSS radial-gradient / rgba transparency groups) so Safari, Preview, and WhatsApp viewers always render every slide cleanly. */
     .slide {
       width: 1080px; height: 1350px; padding: 54px 58px;
       page-break-after: always; break-after: page;
       display: flex; flex-direction: column; justify-content: space-between;
-      background:
-        radial-gradient(circle at 88% 10%, var(--glow, rgba(249,115,22,0.28)), transparent 46%),
-        radial-gradient(circle at 10% 92%, rgba(37,99,235,0.2), transparent 46%),
-        #07090e;
+      background: #07090e;
+      border-top: 6px solid var(--accent, #f97316);
     }
-    .slide:last-child { page-break-after: auto; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
     .top-row { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
     .pill {
-      font-family: ui-monospace, monospace; font-size: 15px; font-weight: 700;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 15px; font-weight: 700;
       letter-spacing: 1.5px; text-transform: uppercase;
       padding: 8px 16px; border-radius: 999px;
-      background: rgba(16,20,30,0.9); border: 1px solid rgba(255,255,255,0.16); color: #34d399;
+      background: #10141e; border: 1.5px solid #263044; color: #34d399;
     }
     .link-pill {
       font-size: 15px; font-weight: 700; color: #f3f5f9;
-      padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 16px; border-radius: 999px; background: #181f2e;
+      border: 1.5px solid #2a344a;
     }
     .eyebrow {
-      font-family: ui-monospace, monospace; font-size: 14px; font-weight: 700;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 14px; font-weight: 700;
       letter-spacing: 1.8px; text-transform: uppercase; color: #9ca6ba; margin-bottom: 10px;
     }
-    .cover-main h1 { margin: 8px 0 0; font-size: 86px; line-height: 0.98; letter-spacing: -0.04em; }
-    .lead { margin: 22px 0 0; font-size: 27px; line-height: 1.4; color: #a7b1c4; max-width: 880px; }
-    .cover-grid { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cover-main h1 { margin: 8px 0 0; font-size: 82px; line-height: 1.02; letter-spacing: -0.03em; }
+    .lead { margin: 22px 0 0; font-size: 25px; line-height: 1.42; color: #a7b1c4; max-width: 880px; }
+    .cover-grid { margin-top: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mini-tile:last-child:nth-child(odd) { grid-column: span 2; }
     .mini-tile {
       padding: 20px 22px; border-radius: 18px;
-      background: #10141e; border: 1px solid rgba(255,255,255,0.12);
+      background: #10141e; border: 1.5px solid #263044;
       display: flex; flex-direction: column; gap: 4px;
     }
     .mini-tile strong { font-size: 24px; }
@@ -248,24 +254,24 @@ function deckHtml() {
     .sub { margin: 10px 0 0; font-size: 23px; line-height: 1.35; color: #a7b1c4; }
     .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .tag {
-      font-family: ui-monospace, monospace; font-size: 14px; font-weight: 700;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 700;
       padding: 6px 14px; border-radius: 999px; background: #181f2e;
-      border: 1px solid rgba(255,255,255,0.14); color: #f3f5f9;
+      border: 1.5px solid #2a344a; color: #f3f5f9;
     }
     .shot {
       height: 410px; border-radius: 20px; overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.14); background: #0a0d14;
+      border: 1.5px solid #2a344a; background: #0a0d14;
     }
     .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .code-panel {
       height: 360px; border-radius: 20px; padding: 28px 30px;
-      border: 1.5px solid rgba(255,255,255,0.14); background: #0b0f18;
+      border: 1.5px solid #2a344a; background: #0d121d;
       font-size: 18px; line-height: 1.5; display: flex; flex-direction: column; justify-content: center;
     }
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .box {
       padding: 24px 26px; border-radius: 18px; background: #10141e;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1.5px solid #263044;
     }
     .item { margin-top: 12px; }
     .item strong { display: block; font-size: 18px; color: #f3f5f9; }
@@ -274,8 +280,8 @@ function deckHtml() {
     .arch { margin-top: 8px; font-size: 14.5px; line-height: 1.42; color: #a7b1c4; }
     .slide-foot {
       display: flex; justify-content: space-between; align-items: center;
-      border-top: 1px dashed rgba(255,255,255,0.18); padding-top: 18px;
-      font-family: ui-monospace, monospace; font-size: 15px; color: #9ca6ba;
+      border-top: 1.5px dashed #2a344a; padding-top: 18px;
+      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; color: #9ca6ba;
     }
   </style></head><body>${cover}${slides}</body></html>`;
 }
@@ -317,19 +323,20 @@ async function main() {
   // Render clickable 4:5 vertical mobile PDF deck for WhatsApp
   const pdfCtx = await browser.newContext({ viewport: { width: 1080, height: 1350 } });
   const pdfPage = await pdfCtx.newPage();
+  await pdfPage.emulateMedia({ media: "screen" });
   await pdfPage.setContent(deckHtml(), { waitUntil: "load" });
   const pdfPath = path.join(ROOT, "assets/deck.pdf");
   await pdfPage.pdf({
     path: pdfPath,
     width: "1080px",
     height: "1350px",
+    preferCSSPageSize: true,
     printBackground: true,
     margin: { top: 0, right: 0, bottom: 0, left: 0 },
   });
   await pdfCtx.close();
-  console.log(`PDF deck.pdf: ${Math.round(fs.statSync(pdfPath).size / 1024)} KB`);
-
   await browser.close();
+  console.log(`PDF deck.pdf: ${Math.round(fs.statSync(pdfPath).size / 1024)} KB`);
 }
 
 main();
