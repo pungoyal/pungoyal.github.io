@@ -6,7 +6,8 @@ const DIST = path.join(ROOT, "dist");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
 const CSS = fs.readFileSync(path.join(ROOT, "src/styles.css"), "utf8");
 const { owner, products } = DATA;
-const OG_VERSION = "v1";
+const OG_VERSION = "v2";
+const DECK_VERSION = "v3";
 
 const esc = (s) =>
   String(s)
@@ -49,13 +50,25 @@ function snippetHtml(kind) {
         <div class="snip-blue">--dry-run verified · OS keyring · confirm required</div>
       </div>`;
   }
+  if (kind === "logging") {
+    return `
+      <div class="snippet-box" aria-label="Logging Stack architecture preview">
+        <div>
+          <div class="snip-dim"># Zero-change Docker host observability</div>
+          <div style="margin-top:6px"><span class="snip-blue">docker.sock</span> → alloy → <span class="snip-up">loki:3100</span></div>
+          <div style="margin-top:4px">&nbsp;&nbsp;├─ <span class="snip-ember">grafana</span> (humans)</div>
+          <div>&nbsp;&nbsp;└─ <span class="snip-up">mcp-grafana</span> (6 read-only LogQL tools)</div>
+        </div>
+        <div class="snip-dim">Dual-token auth · Origin denied · ARM64 Docker</div>
+      </div>`;
+  }
   return `
     <div class="snippet-box" aria-label="Caddy Edge site config preview">
       <div>
-        <div class="snip-dim"># sites/souvenir.caddy</div>
-        <div style="margin-top:6px"><span class="snip-blue">souvenir.vaari.dev</span> {</div>
-        <div>&nbsp;&nbsp;import <span class="snip-up">hardened</span> 10MB 'self'</div>
-        <div>&nbsp;&nbsp;import app <span class="snip-ember">souvenir:3000</span></div>
+        <div class="snip-dim"># sites/alphadesk.caddy</div>
+        <div style="margin-top:6px"><span class="snip-blue">alphadesk.vaari.dev</span> {</div>
+        <div>&nbsp;&nbsp;import <span class="snip-up">hardened-app-policy</span> 10MB</div>
+        <div>&nbsp;&nbsp;import app <span class="snip-ember">alphadesk:3000</span></div>
         <div>}</div>
       </div>
       <div class="snip-dim">Auto TLS · zero host ports · validated in CI</div>
@@ -118,10 +131,11 @@ function topbar(prefix = "") {
         <a href="${prefix}#products">Products</a>
         <a href="${prefix}#tools-section">Tools &amp; Infra</a>
         <a href="${esc(owner.github)}">GitHub</a>
+        <a href="${esc(owner.orgGithub)}">vaari-dev</a>
         <a href="${esc(owner.x)}">X</a>
       </nav>
       <div class="top-actions">
-        <a href="${prefix}deck.pdf?v=2" class="btn btn-sm btn-emerald-outline" title="Download 4:5 mobile PDF portfolio for WhatsApp">
+        <a href="${prefix}deck.pdf?${DECK_VERSION}" class="btn btn-sm btn-emerald-outline" title="Download 4:5 mobile PDF portfolio for WhatsApp">
           PDF Deck
         </a>
         <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
@@ -133,8 +147,9 @@ function topbar(prefix = "") {
 }
 
 function footer(prefix = "") {
+  const names = products.map((p) => p.name).join(", ");
   const waText = encodeURIComponent(
-    `${owner.name} — 7 shipped products (Souvenir, Hexfield, Aangan, Poker, Pantry, Kite CLI, Caddy Edge): ${owner.siteUrl}`,
+    `${owner.name} — ${products.length} shipped products (${names}): ${owner.siteUrl}`,
   );
   return `
   <footer class="site-footer">
@@ -144,7 +159,7 @@ function footer(prefix = "") {
         <a href="${esc(owner.github)}">GitHub</a>
         <a href="${esc(owner.orgGithub)}">vaari-dev</a>
         <a href="${esc(owner.x)}">X</a>
-        <a href="${prefix}deck.pdf?v=2">4:5 PDF Deck</a>
+        <a href="${prefix}deck.pdf?${DECK_VERSION}">4:5 PDF Deck</a>
         <a href="https://wa.me/?text=${waText}">Share on WhatsApp</a>
       </div>
     </div>
@@ -152,33 +167,36 @@ function footer(prefix = "") {
 }
 
 function renderIndex() {
-  const flagships = products.filter((p) => p.tier === "flagship");
+  const flagships = products.filter((p) => p.tier === "spotlight" || p.tier === "flagship");
   const secondary = products.filter((p) => p.tier === "secondary");
   const ogImg = `${owner.siteUrl}/og/home.png?${OG_VERSION}`;
   const title = `${owner.name} — Shipped Products`;
-  const desc =
-    "7 shipped products across Web, Android TV, WebAssembly, Voice AI, and CLI: Souvenir, Hexfield, Aangan, Poker, Pantry, Kite CLI, and Caddy Edge.";
+  const desc = `${products.length} shipped products led by AlphaDesk, Souvenir, Hexfield, Aangan, and Poker — plus Pantry, Kite CLI, Caddy Edge, and self-hosted Loki/MCP observability.`;
 
   const flagshipCards = flagships
     .map((p, i) => {
-      const btnClass = i === 0 ? "btn-ember" : "btn-cobalt";
+      const isSpotlight = p.tier === "spotlight";
+      const btnClass = isSpotlight ? "btn-ember" : "btn-cobalt";
+      const href = p.liveUrl || `./p/${p.slug}/`;
       return `
-      <article class="card card-accent-${esc(p.accent)}" data-cat="${esc(p.category)}">
-        <a href="${esc(p.liveUrl)}" class="shot-stage" aria-label="Open ${esc(p.name)}">
+      <article class="card card-accent-${esc(p.accent)}${isSpotlight ? " card-spotlight" : ""}" data-cat="${esc(p.category)}">
+        <a href="${esc(href)}" class="shot-stage" aria-label="Open ${esc(p.name)}">
           <img src="${esc(p.screenshot)}" alt="${esc(p.name)} screenshot" loading="${i < 2 ? "eager" : "lazy"}" width="1280" height="800" />
         </a>
         <div class="card-body">
+          ${isSpotlight ? `<span class="spotlight-kicker">${esc(p.badge)}</span>` : ""}
           <div class="card-head">
             <h2 class="display card-title">${esc(p.name)}</h2>
-            <span class="badge">${esc(p.badge)}</span>
+            ${isSpotlight ? "" : `<span class="badge">${esc(p.badge)}</span>`}
           </div>
           <p class="card-tagline">${esc(p.shortDesc)}</p>
           <div class="tag-row">
             ${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
           </div>
           <div class="card-actions">
-            <a href="${esc(p.liveUrl)}" class="btn ${btnClass}">${esc(p.liveLabel)} →</a>
+            ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" class="btn ${btnClass}">${esc(p.liveLabel)} →</a>` : ""}
             <a href="./p/${esc(p.slug)}/" class="btn btn-line">1-slide brief</a>
+            ${p.repoNote && isSpotlight ? `<span class="meta-pill">${esc(p.repoNote)}</span>` : ""}
           </div>
         </div>
       </article>`;
@@ -200,8 +218,13 @@ function renderIndex() {
             ${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
           </div>
           <div class="card-actions">
-            <a href="${esc(p.liveUrl)}" class="btn btn-sm btn-cobalt">${esc(p.liveLabel)} →</a>
-            <a href="./p/${esc(p.slug)}/" class="btn btn-sm btn-line">1-slide brief</a>
+            ${
+              p.liveUrl
+                ? `<a href="${esc(p.liveUrl)}" class="btn btn-sm btn-cobalt">${esc(p.liveLabel)} →</a>
+                   <a href="./p/${esc(p.slug)}/" class="btn btn-sm btn-line">1-slide brief</a>`
+                : `<a href="./p/${esc(p.slug)}/" class="btn btn-sm btn-cobalt">1-slide brief →</a>
+                   <span class="meta-pill">${esc(p.repoNote || "Private infra")}</span>`
+            }
           </div>
         </div>
       </article>`,
@@ -244,10 +267,10 @@ function renderIndex() {
       <div class="controls-bar">
         <div class="filter-group" role="group" aria-label="Filter products">
           <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (${products.length})</button>
-          <button type="button" class="filter-pill" data-filter="consumer" aria-pressed="false">Consumer &amp; Games (${flagships.length})</button>
+          <button type="button" class="filter-pill" data-filter="consumer" aria-pressed="false">Products &amp; Games (${flagships.length})</button>
           <button type="button" class="filter-pill" data-filter="tools" aria-pressed="false">Tools &amp; Infra (${secondary.length})</button>
         </div>
-        <a href="deck.pdf?v=2" class="btn btn-sm btn-line desktop-only">↓ Download 4:5 PDF for WhatsApp</a>
+        <a href="deck.pdf?${DECK_VERSION}" class="btn btn-sm btn-line desktop-only">↓ Download 4:5 PDF for WhatsApp</a>
       </div>
     </section>
 
@@ -274,11 +297,11 @@ function renderIndex() {
       </div>
       <div class="ethos-item">
         <h3 class="display"><span style="color:var(--emerald-soft)">◆</span> Privacy &amp; safety by architecture</h3>
-        <p>Client-side E2EE trip logs, dry-run &amp; confirmation guards on financial CLIs, and zero third-party ad trackers.</p>
+        <p>Explicit broker confirmations, candle-close backstop stops, client-side E2EE trip logs, and zero third-party ad trackers.</p>
       </div>
       <div class="ethos-item">
         <h3 class="display"><span style="color:var(--ember-soft)">▣</span> Shipped &amp; self-hosted</h3>
-        <p>Built for real daily use across Web, TV, Telegram, and terminal — deployed with Sigstore provenance and reproducible Docker stacks.</p>
+        <p>Built for daily use across Web, TV, Telegram, and terminal — deployed with Sigstore provenance, Caddy Edge, and Loki MCP observability.</p>
       </div>
     </section>
   </main>
@@ -337,8 +360,12 @@ function renderBrief(p, index) {
           ${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
         </div>
         <div class="card-actions" style="margin-top:20px">
-          <a href="${esc(p.liveUrl)}" class="btn btn-ember">${esc(p.liveLabel)} →</a>
-          <a href="${esc(p.repoUrl)}" class="btn btn-line">GitHub source</a>
+          ${p.liveUrl ? `<a href="${esc(p.liveUrl)}" class="btn btn-ember">${esc(p.liveLabel)} →</a>` : ""}
+          ${
+            p.repoUrl
+              ? `<a href="${esc(p.repoUrl)}" class="btn btn-line">GitHub source</a>`
+              : `<span class="meta-pill">${esc(p.repoNote || "Private repo")}</span>`
+          }
           <a href="https://wa.me/?text=${waText}" class="btn btn-emerald-outline">WhatsApp</a>
         </div>
       </div>

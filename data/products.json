@@ -5,19 +5,55 @@
     "location": "Gurgaon, India",
     "siteUrl": "https://pungoyal.github.io",
     "tagline": "Things I build & ship.",
-    "bio": "Self-hosted consumer apps, strategy games, an ad-free Android TV launcher, and safety-first developer tools — built across TypeScript, Python, Rust, and Java with zero bloat and real privacy.",
+    "bio": "Ontology-driven wealth & trading systems, end-to-end encrypted consumer apps, strategy games, an ad-free Android TV launcher, and self-hosted developer infrastructure — built with zero bloat and real privacy.",
     "github": "https://github.com/pungoyal",
     "orgGithub": "https://github.com/vaari-dev",
     "x": "https://x.com/pungoyal"
   },
   "products": [
     {
+      "slug": "alphadesk",
+      "name": "AlphaDesk",
+      "category": "consumer",
+      "tier": "spotlight",
+      "badge": "#1 Focus · Wealth & Trading Desk",
+      "accent": "ember",
+      "tagline": "Know what you own, what it costs you, and take risk-sized trades on your own Zerodha.",
+      "shortDesc": "Opens up Indian mutual funds company-by-company for true overlap, fee drag, and tax standing — and turns analyst Telegram/TradingView calls into risk-sized, stop-watched execution on your own Zerodha.",
+      "liveUrl": "https://alphadesk.vaari.dev",
+      "liveLabel": "Open live",
+      "repoUrl": null,
+      "repoNote": "Private repo · vaari-dev",
+      "screenshot": "assets/shots/alphadesk.jpg",
+      "tags": ["Ontology · TypeScript", "Zerodha Kite", "Dual-LLM Pipeline", "Postgres"],
+      "problem": "Indian investors rarely see hidden stock overlap or annual rupee fee drag across mutual funds, while active traders lose money to unverified Telegram tips, arbitrary position sizing, and unwatched stops.",
+      "features": [
+        {
+          "title": "Mutual fund look-through",
+          "body": "Reads your linked Zerodha account and monthly AMC disclosures to reveal true company exposure across funds, hidden overlap, rupee fee savings on Direct plans, fund rankings, and financial-year tax standing."
+        },
+        {
+          "title": "Risk-sized call execution",
+          "body": "Ingests analyst Telegram posts and TradingView alerts through dual-LLM consensus, sizes every trade to your exact rupee risk budget, and places one-tap or book-by-book autopilot orders on your own broker."
+        },
+        {
+          "title": "Candle-close stops & morning pulse",
+          "body": "Fires stops on candle closes (never wicks) with broker-side backstop orders, prices overnight gap-cover options, tracks analyst records in R, and sends an 08:35 IST pre-open brief only when something touches you."
+        }
+      ],
+      "architecture": [
+        "Ontology-first architecture: recommendations, positions, orders, books, and members are strictly typed domain objects with a single audited action write path.",
+        "Dual-model verification checks every analyst post independently before filing, backed by a custom @pungoyal/kite-cli broker adapter and an 08:35 IST scheduled job engine on pg-boss + Postgres.",
+        "Invite-only live console at alphadesk.vaari.dev: never holds funds, never moves money without explicit confirmation or per-book autopilot, and never adds investment advice."
+      ]
+    },
+    {
       "slug": "souvenir",
       "name": "Souvenir",
       "category": "consumer",
       "tier": "flagship",
       "badge": "E2EE Consumer Web App",
-      "accent": "ember",
+      "accent": "gold",
       "tagline": "The private app for the friend trip that actually happens.",
       "shortDesc": "End-to-end encrypted group predictions with play-money stamps, multi-currency split bills, and a two-way street interpreter across 21 destinations.",
       "liveUrl": "https://souvenir.vaari.dev",
@@ -113,7 +149,7 @@
       "architecture": [
         "Pure Java Android TV APK weighing ~150 KB with zero ads, zero analytics, zero accounts, and no location permission required.",
         "Phone-paired local QR setup so configuring cities, festivals, and family dates never requires typing on a TV remote.",
-        "Open source with automated CI builds and OpenSSF Scorecard security checks."
+        "Open source under vaari-dev with automated CI builds and OpenSSF Scorecard security checks."
       ]
     },
     {
@@ -181,9 +217,9 @@
         }
       ],
       "architecture": [
-        "Python service tested with pytest and linted with Ruff; documentation site verifies consistency against code at build time.",
+        "Python service under vaari-dev tested with pytest and linted with Ruff; documentation site verifies consistency against code at build time.",
         "Structured Loki logs track service health without ever logging private message text.",
-        "Automated GitHub Actions deploy with clean bot token migration and check/logs operations."
+        "Automated GitHub Actions deploy with clean bot token migration and operational health checks."
       ]
     },
     {
@@ -212,7 +248,7 @@
         },
         {
           "title": "Scriptable JSON & MCP",
-          "body": "Clean terminal tables, jq-friendly JSON output, live quote streaming, a TypeScript library API, and a built-in MCP server."
+          "body": "Clean terminal tables, jq-friendly JSON output, live quote streaming, a TypeScript library API (used in AlphaDesk), and a built-in MCP server."
         }
       ],
       "architecture": [
@@ -251,9 +287,45 @@
         }
       ],
       "architecture": [
-        "Powers production routing for Souvenir, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
-        "Reusable GitHub Actions workflows separate your private site definitions from the hardened Caddy runtime.",
+        "Powers production routing for AlphaDesk, Souvenir, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
+        "Reusable GitHub Actions workflows separate private site definitions from the hardened Caddy runtime.",
         "MIT-licensed, minimal shell & Caddyfile foundation audited in CI."
+      ]
+    },
+    {
+      "slug": "logging",
+      "name": "Logging Stack",
+      "category": "tools",
+      "tier": "secondary",
+      "badge": "Loki · Grafana · Agent MCP",
+      "accent": "emerald",
+      "tagline": "Zero-change Docker log aggregation with a read-only MCP endpoint for coding agents.",
+      "shortDesc": "Loki, Alloy, and Grafana tuned for a single ARM64 Docker host — collects every container straight from the Docker socket and exposes 6 read-only LogQL tools to AI agents over MCP.",
+      "liveUrl": null,
+      "liveLabel": null,
+      "repoUrl": null,
+      "repoNote": "Private infra · vaari-dev",
+      "snippetKind": "logging",
+      "tags": ["Loki + Alloy", "Grafana MCP", "ARM64 Docker"],
+      "problem": "Debugging self-hosted containers usually means SSH-ing into a VM and grepping ephemeral stdout, while giving AI coding agents direct SSH access is unsafe.",
+      "features": [
+        {
+          "title": "Zero app changes",
+          "body": "Grafana Alloy tails every container through the Docker socket, automatically indexing compose project, service name, and detected log level."
+        },
+        {
+          "title": "Read-only MCP for agents",
+          "body": "Serves the six read-only Loki tools of mcp-grafana so coding agents can inspect production errors and patterns immediately after a deploy."
+        },
+        {
+          "title": "Defense-in-depth access",
+          "body": "Dual-header auth (shared gate + per-agent Grafana Viewer token), Origin-header rejection against browser requests, and SSRF header stripping at the edge."
+        }
+      ],
+      "architecture": [
+        "Runs Loki, Alloy, Grafana, and mcp-grafana on an ARM64 Linux host behind Caddy Edge with bounded Docker JSON log rotation.",
+        "Deploy workflow validates every secret and configuration file before rolling out over SSH and fails fast if any container comes up unhealthy.",
+        "Powers post-deploy production verification for AlphaDesk, Souvenir, Hexfield, and Pantry."
       ]
     }
   ]

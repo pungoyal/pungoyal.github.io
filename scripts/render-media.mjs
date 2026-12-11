@@ -50,7 +50,7 @@ function ogShell(innerHtml, glow) {
       border-radius: 26px;
       border: 1.5px solid rgba(255,255,255,0.14);
       background: rgba(16,20,30,0.92);
-      padding: 40px 44px;
+      padding: 38px 44px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -58,10 +58,10 @@ function ogShell(innerHtml, glow) {
 }
 
 function homeOgHtml() {
+  const alpha = imgDataUri("assets/shots/alphadesk.jpg");
   const souv = imgDataUri("assets/shots/souvenir.jpg");
   const hex = imgDataUri("assets/shots/hexfield.jpg");
   const aan = imgDataUri("assets/shots/aangan-diwali.jpg");
-  const pok = imgDataUri("assets/shots/poker.jpg");
   return ogShell(
     `
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -70,21 +70,26 @@ function homeOgHtml() {
       </div>
       <div class="mono" style="font-size:16px;color:#9ca6ba">${esc(owner.siteUrl.replace("https://", ""))}</div>
     </div>
-    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;margin:12px 0">
+    <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;margin:10px 0">
       <div>
-        <div style="font-size:56px;font-weight:800;line-height:1.02;letter-spacing:-0.03em">${esc(owner.name)}</div>
-        <div style="margin-top:14px;font-size:22px;line-height:1.38;color:#a7b1c4">
-          Self-hosted consumer apps, strategy games, Android TV &amp; safety-first developer tools.
+        <div style="font-size:54px;font-weight:800;line-height:1.02;letter-spacing:-0.03em">${esc(owner.name)}</div>
+        <div style="margin-top:12px;font-size:21px;line-height:1.36;color:#a7b1c4">
+          Wealth &amp; trading desks, E2EE consumer apps, strategy games, Android TV &amp; self-hosted infra.
         </div>
-        <div class="mono" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700;color:#f3f5f9">
-          ${products.map((p) => `<span style="padding:5px 11px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)">${esc(p.name)}</span>`).join("")}
+        <div class="mono" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:7px;font-size:12.5px;font-weight:700;color:#f3f5f9">
+          ${products
+            .map(
+              (p, i) =>
+                `<span style="padding:4px 10px;border-radius:999px;background:${i === 0 ? "rgba(249,115,22,0.22)" : "rgba(255,255,255,0.08)"};border:1px solid ${i === 0 ? "rgba(249,115,22,0.55)" : "rgba(255,255,255,0.12)"};color:${i === 0 ? "#fdba74" : "#f3f5f9"}">${esc(p.name)}</span>`,
+            )
+            .join("")}
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <img src="${alpha}" style="width:100%;height:142px;object-fit:cover;object-position:top;border-radius:12px;border:1.5px solid rgba(249,115,22,0.5)"/>
         <img src="${souv}" style="width:100%;height:142px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(255,255,255,0.15)"/>
         <img src="${hex}" style="width:100%;height:142px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(255,255,255,0.15)"/>
         <img src="${aan}" style="width:100%;height:142px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(255,255,255,0.15)"/>
-        <img src="${pok}" style="width:100%;height:142px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid rgba(255,255,255,0.15)"/>
       </div>
     </div>
     <div class="mono" style="display:flex;justify-content:space-between;border-top:1px dashed rgba(255,255,255,0.16);padding-top:14px;font-size:15px;color:#9ca6ba">
@@ -97,12 +102,15 @@ function homeOgHtml() {
 
 function productOgHtml(p) {
   const a = ACCENT[p.accent] ?? ACCENT.cobalt;
+  const footLeft = p.liveUrl
+    ? p.liveUrl.replace("https://", "")
+    : `${owner.siteUrl.replace("https://", "")}/p/${p.slug}/`;
   const right = p.screenshot
     ? `<img src="${imgDataUri(p.screenshot)}" style="width:100%;height:310px;object-fit:cover;object-position:top;border-radius:16px;border:1.5px solid rgba(255,255,255,0.16)"/>`
     : `<div class="mono" style="height:310px;border-radius:16px;border:1.5px solid rgba(255,255,255,0.14);background:#080b12;padding:24px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;line-height:1.55;color:#e6ebf5">
         <div style="color:${a.soft};font-weight:700">${esc(p.badge)}</div>
         <div>${p.features.map((f) => `<div style="margin-bottom:10px"><strong style="color:#fff">› ${esc(f.title)}:</strong> <span style="color:#a7b1c4">${esc(f.body.slice(0, 74))}…</span></div>`).join("")}</div>
-        <div style="color:#34d399;font-size:14px">${esc(p.liveUrl.replace("https://", ""))}</div>
+        <div style="color:#34d399;font-size:14px">${esc(p.repoNote || footLeft)}</div>
       </div>`;
 
   return ogShell(
@@ -115,7 +123,7 @@ function productOgHtml(p) {
     </div>
     <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center">
       <div>
-        <div style="font-size:54px;font-weight:800;line-height:1.02;letter-spacing:-0.03em">${esc(p.name)}</div>
+        <div style="font-size:52px;font-weight:800;line-height:1.02;letter-spacing:-0.03em">${esc(p.name)}</div>
         <div style="margin-top:14px;font-size:21px;line-height:1.38;color:#a7b1c4">${esc(p.tagline)}</div>
         <div class="mono" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700">
           ${p.tags.map((t) => `<span style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);color:#f3f5f9">${esc(t)}</span>`).join("")}
@@ -124,7 +132,7 @@ function productOgHtml(p) {
       <div>${right}</div>
     </div>
     <div class="mono" style="display:flex;justify-content:space-between;border-top:1px dashed rgba(255,255,255,0.16);padding-top:14px;font-size:15px;color:#9ca6ba">
-      <span>${esc(p.liveUrl.replace("https://", ""))}</span>
+      <span>${esc(footLeft)}</span>
       <span style="color:${a.soft};font-weight:700">Read 1-slide brief →</span>
     </div>`,
     a.glow,
@@ -144,13 +152,15 @@ function deckHtml() {
         <p class="lead">${esc(owner.bio)}</p>
         <div class="cover-grid">
           ${products
-            .map(
-              (p) => `
-            <a class="mini-tile" href="${esc(p.liveUrl)}">
+            .map((p, i) => {
+              const target = p.liveUrl || `${owner.siteUrl}/p/${p.slug}/`;
+              const cls = i === 0 ? "mini-tile mini-tile-hero" : "mini-tile";
+              return `
+            <a class="${cls}" href="${esc(target)}">
               <strong>${esc(p.name)}</strong>
               <span class="mono">${esc(p.badge)}</span>
-            </a>`,
-            )
+            </a>`;
+            })
             .join("")}
         </div>
       </div>
@@ -163,6 +173,18 @@ function deckHtml() {
   const slides = products
     .map((p, idx) => {
       const a = ACCENT[p.accent] ?? ACCENT.cobalt;
+      const briefUrl = `${owner.siteUrl}/p/${p.slug}/`;
+      const primaryUrl = p.liveUrl || briefUrl;
+      const primaryLabel = p.liveUrl
+        ? `${p.liveUrl.replace("https://", "")} ↗`
+        : `Brief: /p/${p.slug}/ ↗`;
+      const footLeft = p.liveUrl
+        ? `<a href="${esc(p.liveUrl)}" style="color:${a.soft};font-weight:700">Live: ${esc(p.liveUrl)}</a>`
+        : `<a href="${esc(briefUrl)}" style="color:${a.soft};font-weight:700">Brief: ${esc(briefUrl)}</a>`;
+      const footRight = p.repoUrl
+        ? `<a href="${esc(p.repoUrl)}">Code: ${esc(p.repoUrl.replace("https://", ""))}</a>`
+        : `<span class="muted">${esc(p.repoNote || "Private repo")}</span>`;
+
       const visual = p.screenshot
         ? `<div class="shot"><img src="${imgDataUri(p.screenshot)}"/></div>`
         : `<div class="code-panel">
@@ -174,7 +196,7 @@ function deckHtml() {
       <section class="slide" style="--accent:${a.solid}">
         <div class="top-row">
           <span class="pill" style="color:${a.soft};border-color:${a.solid}">${String(idx + 1).padStart(2, "0")} / ${String(products.length).padStart(2, "0")} · ${esc(p.badge)}</span>
-          <a class="mono link-pill" href="${esc(p.liveUrl)}">${esc(p.liveUrl.replace("https://", ""))} ↗</a>
+          <a class="mono link-pill" href="${esc(primaryUrl)}">${esc(primaryLabel)}</a>
         </div>
         <div class="head-block">
           <h2>${esc(p.name)}</h2>
@@ -194,8 +216,8 @@ function deckHtml() {
           </div>
         </div>
         <div class="slide-foot">
-          <a href="${esc(p.liveUrl)}" style="color:${a.soft};font-weight:700">Live: ${esc(p.liveUrl)}</a>
-          <a href="${esc(p.repoUrl)}">Code: ${esc(p.repoUrl.replace("https://", ""))}</a>
+          ${footLeft}
+          ${footRight}
         </div>
       </section>`;
     })
@@ -216,7 +238,7 @@ function deckHtml() {
     .muted { color: #9ca6ba; }
     /* Opaque fills only (no CSS radial-gradient / rgba transparency groups) so Safari, Preview, and WhatsApp viewers always render every slide cleanly. */
     .slide {
-      width: 1080px; height: 1350px; padding: 54px 58px;
+      width: 1080px; height: 1350px; padding: 48px 54px;
       page-break-after: always; break-after: page;
       display: flex; flex-direction: column; justify-content: space-between;
       background: #07090e;
@@ -225,63 +247,69 @@ function deckHtml() {
     .slide:last-child { page-break-after: auto; break-after: auto; }
     .top-row { display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
     .pill {
-      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 15px; font-weight: 700;
-      letter-spacing: 1.5px; text-transform: uppercase;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 14.5px; font-weight: 700;
+      letter-spacing: 1.4px; text-transform: uppercase;
       padding: 8px 16px; border-radius: 999px;
       background: #10141e; border: 1.5px solid #263044; color: #34d399;
     }
     .link-pill {
-      font-size: 15px; font-weight: 700; color: #f3f5f9;
+      font-size: 14.5px; font-weight: 700; color: #f3f5f9;
       padding: 8px 16px; border-radius: 999px; background: #181f2e;
       border: 1.5px solid #2a344a;
     }
     .eyebrow {
-      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 14px; font-weight: 700;
-      letter-spacing: 1.8px; text-transform: uppercase; color: #9ca6ba; margin-bottom: 10px;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 700;
+      letter-spacing: 1.8px; text-transform: uppercase; color: #9ca6ba; margin-bottom: 8px;
     }
-    .cover-main h1 { margin: 8px 0 0; font-size: 82px; line-height: 1.02; letter-spacing: -0.03em; }
-    .lead { margin: 22px 0 0; font-size: 25px; line-height: 1.42; color: #a7b1c4; max-width: 880px; }
-    .cover-grid { margin-top: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .mini-tile:last-child:nth-child(odd) { grid-column: span 2; }
+    .cover-main h1 { margin: 8px 0 0; font-size: 76px; line-height: 1.02; letter-spacing: -0.03em; }
+    .lead { margin: 18px 0 0; font-size: 22px; line-height: 1.4; color: #a7b1c4; max-width: 900px; }
+    .cover-grid { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .mini-tile {
-      padding: 20px 22px; border-radius: 18px;
+      padding: 16px 20px; border-radius: 16px;
       background: #10141e; border: 1.5px solid #263044;
       display: flex; flex-direction: column; gap: 4px;
     }
-    .mini-tile strong { font-size: 24px; }
-    .mini-tile span { font-size: 14px; color: #9ca6ba; }
-    .head-block h2 { margin: 0; font-size: 62px; line-height: 1.02; letter-spacing: -0.03em; }
-    .sub { margin: 10px 0 0; font-size: 23px; line-height: 1.35; color: #a7b1c4; }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .mini-tile-hero {
+      grid-column: span 2;
+      background: #1c130d;
+      border-color: #f97316;
+      padding: 20px 22px;
+    }
+    .mini-tile-hero strong { color: #fdba74; font-size: 26px; }
+    .mini-tile strong { font-size: 22px; }
+    .mini-tile span { font-size: 13.5px; color: #9ca6ba; }
+    .head-block h2 { margin: 0; font-size: 56px; line-height: 1.02; letter-spacing: -0.03em; }
+    .sub { margin: 10px 0 0; font-size: 21px; line-height: 1.35; color: #a7b1c4; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .tag {
-      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 14px; font-weight: 700;
-      padding: 6px 14px; border-radius: 999px; background: #181f2e;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 700;
+      padding: 6px 13px; border-radius: 999px; background: #181f2e;
       border: 1.5px solid #2a344a; color: #f3f5f9;
     }
     .shot {
-      height: 410px; border-radius: 20px; overflow: hidden;
+      height: 390px; border-radius: 18px; overflow: hidden;
       border: 1.5px solid #2a344a; background: #0a0d14;
     }
     .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .code-panel {
-      height: 360px; border-radius: 20px; padding: 28px 30px;
+      height: 350px; border-radius: 18px; padding: 26px 28px;
       border: 1.5px solid #2a344a; background: #0d121d;
-      font-size: 18px; line-height: 1.5; display: flex; flex-direction: column; justify-content: center;
+      font-size: 17px; line-height: 1.48; display: flex; flex-direction: column; justify-content: center;
     }
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .box {
-      padding: 24px 26px; border-radius: 18px; background: #10141e;
+      padding: 20px 22px; border-radius: 16px; background: #10141e;
       border: 1.5px solid #263044;
     }
-    .item { margin-top: 12px; }
-    .item strong { display: block; font-size: 18px; color: #f3f5f9; }
-    .item span { font-size: 15px; line-height: 1.4; color: #a7b1c4; }
-    .prob { margin: 0 0 12px; font-size: 16px; line-height: 1.42; color: #f3f5f9; }
-    .arch { margin-top: 8px; font-size: 14.5px; line-height: 1.42; color: #a7b1c4; }
+    .item { margin-top: 10px; }
+    .item strong { display: block; font-size: 16.5px; color: #f3f5f9; }
+    .item span { font-size: 13.8px; line-height: 1.38; color: #a7b1c4; }
+    .prob { margin: 0 0 10px; font-size: 15px; line-height: 1.4; color: #f3f5f9; }
+    .arch { margin-top: 7px; font-size: 13.8px; line-height: 1.38; color: #a7b1c4; }
     .slide-foot {
       display: flex; justify-content: space-between; align-items: center;
-      border-top: 1.5px dashed #2a344a; padding-top: 18px;
-      font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 15px; color: #9ca6ba;
+      border-top: 1.5px dashed #2a344a; padding-top: 16px;
+      font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 14.5px; color: #9ca6ba;
     }
   </style></head><body>${cover}${slides}</body></html>`;
 }
@@ -289,16 +317,16 @@ function deckHtml() {
 async function main() {
   const ogDir = path.join(ROOT, "assets/og");
   fs.mkdirSync(ogDir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--no-sandbox"] });
 
-  // Optimize hexfield & souvenir shots to fast web sizes (< 220 KB)
-  for (const name of ["souvenir.jpg", "hexfield.jpg"]) {
+  // Optimize flagship shots to fast web sizes (< 220 KB)
+  for (const name of ["alphadesk.jpg", "souvenir.jpg", "hexfield.jpg"]) {
     const file = path.join(ROOT, "assets/shots", name);
     const uri = imgDataUri(`assets/shots/${name}`);
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
     await p.setContent(`<body style="margin:0;background:#07090e"><img src="${uri}" style="width:1280px;height:800px;object-fit:cover;object-position:top center;display:block"/></body>`);
-    await p.screenshot({ path: file, type: "jpeg", quality: 82 });
+    await p.screenshot({ path: file, type: "jpeg", quality: 84 });
     await ctx.close();
   }
 
