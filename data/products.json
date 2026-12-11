@@ -1,0 +1,260 @@
+{
+  "owner": {
+    "name": "Puneet Goyal",
+    "handle": "pungoyal",
+    "location": "Gurgaon, India",
+    "siteUrl": "https://pungoyal.github.io",
+    "tagline": "Things I build & ship.",
+    "bio": "Self-hosted consumer apps, strategy games, an ad-free Android TV launcher, and safety-first developer tools — built across TypeScript, Python, Rust, and Java with zero bloat and real privacy.",
+    "github": "https://github.com/pungoyal",
+    "orgGithub": "https://github.com/vaari-dev",
+    "x": "https://x.com/pungoyal"
+  },
+  "products": [
+    {
+      "slug": "souvenir",
+      "name": "Souvenir",
+      "category": "consumer",
+      "tier": "flagship",
+      "badge": "E2EE Consumer Web App",
+      "accent": "ember",
+      "tagline": "The private app for the friend trip that actually happens.",
+      "shortDesc": "End-to-end encrypted group predictions with play-money stamps, multi-currency split bills, and a two-way street interpreter across 21 destinations.",
+      "liveUrl": "https://souvenir.vaari.dev",
+      "liveLabel": "Open live",
+      "repoUrl": "https://github.com/pungoyal/souvenir",
+      "screenshot": "assets/shots/souvenir.jpg",
+      "tags": ["AES-256-GCM", "WebAuthn Passkeys", "Next.js 16"],
+      "problem": "Friend trips stall in 400-message chats over who is actually committing, get awkward over multi-currency bills, and hit language walls on the street.",
+      "features": [
+        {
+          "title": "Call it",
+          "body": "Turns group banter into zero-sum, play-money stamp predictions with shareable die-cut verdict cards and a season recap."
+        },
+        {
+          "title": "Split it",
+          "body": "Multi-currency bill ledger that collapses trip expenses into the fewest home-currency transfers using transparent daily FX."
+        },
+        {
+          "title": "Say it",
+          "body": "Two-way street interpreter across 21 destinations with an offline phrasebook built one tap at a time."
+        }
+      ],
+      "architecture": [
+        "Zero-knowledge E2EE: every call, bill, comment, and saved phrase is AES-256-GCM sealed on the phone and replayed locally — zero plaintext on the server.",
+        "Dependency-free WebAuthn passkeys (node:crypto) with PRF-encrypted keyring backups — friends join via one invite link with no email or app store download.",
+        "Next.js 16, React 19, Postgres, Drizzle, Tailwind CSS 4, and Sigstore-attested ARM64 Docker deploys."
+      ]
+    },
+    {
+      "slug": "hexfield",
+      "name": "Hexfield",
+      "category": "consumer",
+      "tier": "flagship",
+      "badge": "Multiplayer Strategy Game",
+      "accent": "cobalt",
+      "tagline": "3–6 player hex settling & trading strategy game with beam-search bots and a live coach.",
+      "shortDesc": "Illustrated daylight atlas board, varied AI opponents that trade and search moves ahead, per-decision coaching, replays, and multiplayer — zero runtime dependencies.",
+      "liveUrl": "https://hex.vaari.dev",
+      "liveLabel": "Play live",
+      "repoUrl": "https://github.com/pungoyal/hexfield",
+      "screenshot": "assets/shots/hexfield.jpg",
+      "tags": ["Zero-dep Python", "Vanilla Web", "Beam-Search AI"],
+      "problem": "Most digital board games are cluttered with ads, weak bots that never trade, or zero feedback on why you actually lost a game.",
+      "features": [
+        {
+          "title": "Strong, fair bots",
+          "body": "Beam-search turn planning, multi-trade negotiation, distinct play styles, and OS CSPRNG dice — bots see only public information."
+        },
+        {
+          "title": "Built-in live coach",
+          "body": "Board-highlighted hints, per-decision reviews scored in fame equivalents, end-of-game miss reports, and cross-game accuracy tracking."
+        },
+        {
+          "title": "Illustrated daylight atlas",
+          "body": "SVG hex board with 22 locally bundled Retina illustrations, full undo/replays, terminal & browser UIs, and passkey multiplayer."
+        }
+      ],
+      "architecture": [
+        "Pure Python 3.11+ standard library backend with zero runtime dependencies and a plain HTML/CSS/JS frontend with no build step.",
+        "Per-player hidden-card trackers ensure neither bots nor the coach ever peek at private hands.",
+        "Runs identically as a local CLI/web game, LAN table, or self-hosted multiplayer server at hex.vaari.dev."
+      ]
+    },
+    {
+      "slug": "aangan",
+      "name": "Aangan",
+      "category": "consumer",
+      "tier": "flagship",
+      "badge": "Android TV · ~150 KB",
+      "accent": "gold",
+      "tagline": "A calm, private, ad-free home screen for Android TV and Google TV.",
+      "shortDesc": "Replaces sponsored TV home screens with a 4-app dock, live weather & India CPCB AQI, hand-drawn Indian festival scenes, and family birthdays — in ~150 KB.",
+      "liveUrl": "https://vaari-dev.github.io/aangan/",
+      "liveLabel": "Visit site",
+      "repoUrl": "https://github.com/vaari-dev/aangan",
+      "screenshot": "assets/shots/aangan-diwali.jpg",
+      "tags": ["Java", "~150 KB APK", "Zero Tracking"],
+      "problem": "Modern Android TV and Google TV home screens hijack your living room with auto-playing ads, shifting app rows, and constant telemetry.",
+      "features": [
+        {
+          "title": "Your 4-app dock",
+          "body": "Four favourite apps that never rearrange themselves, plus a clean app grid configured from your phone via QR code."
+        },
+        {
+          "title": "Weather & India CPCB AQI",
+          "body": "Live sky conditions, UV, sunrise/sunset, a 36-hour air-quality trend against safe limits, and the best window to air out the house."
+        },
+        {
+          "title": "Festivals & family days",
+          "body": "Countdowns and hand-drawn scenes for 18+ Indian festivals (Diwali diyas, Holi gulal, Karwa Chauth) plus family birthdays in English or Hindi."
+        }
+      ],
+      "architecture": [
+        "Pure Java Android TV APK weighing ~150 KB with zero ads, zero analytics, zero accounts, and no location permission required.",
+        "Phone-paired local QR setup so configuring cities, festivals, and family dates never requires typing on a TV remote.",
+        "Open source with automated CI builds and OpenSSF Scorecard security checks."
+      ]
+    },
+    {
+      "slug": "poker",
+      "name": "Poker",
+      "category": "consumer",
+      "tier": "flagship",
+      "badge": "Rust WebAssembly Trainer",
+      "accent": "emerald",
+      "tagline": "A heads-up No-Limit Hold'em trainer that runs 100% client-side in your browser.",
+      "shortDesc": "Face four mystery home-game archetypes while a live strategy coach prices every option, reveals likely hand grids, and drills your costliest mistakes.",
+      "liveUrl": "https://pungoyal.github.io/poker/",
+      "liveLabel": "Play live",
+      "repoUrl": "https://github.com/pungoyal/poker",
+      "screenshot": "assets/shots/poker.jpg",
+      "tags": ["Rust", "WebAssembly", "100% Offline"],
+      "problem": "Poker solvers are expensive, opaque desktop tools that teach abstract theory instead of helping you read and exploit real home-game players.",
+      "features": [
+        {
+          "title": "Mystery home-game opponents",
+          "body": "Play against a hidden regular, calling station, nit, or maniac — read their leaks from live stats and identify them at session end."
+        },
+        {
+          "title": "Real-time decision coach",
+          "body": "Asks a quick read question before you act, then prices every bet size and check in big blinds with a visual opponent hand range grid."
+        },
+        {
+          "title": "Leak tracking & drills",
+          "body": "Tracks EV lost across sessions and replays your costliest hands as focused practice drills — on laptop or phone."
+        }
+      ],
+      "architecture": [
+        "Deterministic Rust rules engine, fast hand evaluator, opponent models, and EV coach compiled to WebAssembly.",
+        "Ships as a static web page that runs offline on any laptop or phone — zero server compute, hands never leave your device.",
+        "Dual-licensed MIT/Apache-2.0 with full Rust test suite and replayable hand histories."
+      ]
+    },
+    {
+      "slug": "pantry",
+      "name": "Pantry",
+      "category": "tools",
+      "tier": "secondary",
+      "badge": "Telegram Voice → Zepto",
+      "accent": "ember",
+      "tagline": "Order groceries from Zepto with a Telegram voice note.",
+      "shortDesc": "Send a voice note like \"bread aur do anda\" on Telegram: Whisper transcribes, Claude builds the basket, and Zepto's MCP places the order safely.",
+      "liveUrl": "https://vaari-dev.github.io/pantry/",
+      "liveLabel": "Visit site",
+      "repoUrl": "https://github.com/vaari-dev/pantry",
+      "snippetKind": "pantry",
+      "tags": ["Python", "Whisper + Claude", "Zepto MCP"],
+      "problem": "Ordering daily essentials takes 15 taps of browsing and cart-tweaking when all you want to say is what ran out in the kitchen.",
+      "features": [
+        {
+          "title": "Natural Hinglish voice notes",
+          "body": "Speak naturally on Telegram — handles bilingual voice notes, quick basket edits, and family household preferences."
+        },
+        {
+          "title": "End-to-end Zepto MCP flow",
+          "body": "Whisper transcribes voice to text, Claude resolves items and cart edits, and Zepto's MCP server handles search, cart, bill, and order."
+        },
+        {
+          "title": "Idempotent order safety",
+          "body": "Every order is recorded before placement and verified in Zepto's history so an interrupted order is reported, never silently retried."
+        }
+      ],
+      "architecture": [
+        "Python service tested with pytest and linted with Ruff; documentation site verifies consistency against code at build time.",
+        "Structured Loki logs track service health without ever logging private message text.",
+        "Automated GitHub Actions deploy with clean bot token migration and check/logs operations."
+      ]
+    },
+    {
+      "slug": "kite-cli",
+      "name": "Kite CLI",
+      "category": "tools",
+      "tier": "secondary",
+      "badge": "CLI · TS SDK · MCP",
+      "accent": "emerald",
+      "tagline": "Unofficial, safety-first CLI and TypeScript library for the Zerodha Kite Connect v3 API.",
+      "shortDesc": "Check holdings, stream live quotes, and place orders from the terminal or MCP — with OS keyring secrets, --dry-run previews, and mandatory confirmations.",
+      "liveUrl": "https://pungoyal.github.io/kite-cli/",
+      "liveLabel": "Read docs",
+      "repoUrl": "https://github.com/pungoyal/kite-cli",
+      "snippetKind": "kite",
+      "tags": ["TypeScript", "MCP Server", "npm OIDC"],
+      "problem": "Unofficial trading scripts routinely leak API secrets in logs, blindly retry ambiguous order timeouts, and execute real-money trades without guardrails.",
+      "features": [
+        {
+          "title": "Never silently moves money",
+          "body": "Every order command supports --dry-run and requires confirmation on the resolved contract, lot size, and computed rupee value."
+        },
+        {
+          "title": "No blind write retries",
+          "body": "Tags every order and reconciles against the orderbook on timeout instead of risking duplicate executions."
+        },
+        {
+          "title": "Scriptable JSON & MCP",
+          "body": "Clean terminal tables, jq-friendly JSON output, live quote streaming, a TypeScript library API, and a built-in MCP server."
+        }
+      ],
+      "architecture": [
+        "Secrets stay in the OS keyring (or encrypted file), are rejected as CLI args, and are proven scrubbed from logs/errors by unit tests.",
+        "Published strictly from CI via npm Trusted Publishing (OIDC provenance) with an enforced ~10 direct dependency budget and OpenSSF Scorecard.",
+        "Independent open-source project; not affiliated with or endorsed by Zerodha."
+      ]
+    },
+    {
+      "slug": "caddy-edge",
+      "name": "Caddy Edge",
+      "category": "tools",
+      "tier": "secondary",
+      "badge": "Docker HTTPS Infra",
+      "accent": "cobalt",
+      "tagline": "HTTPS and hardened security headers for every app on your Docker server in four lines.",
+      "shortDesc": "Add a 4-line site file and push: GitHub Actions validates and deploys automatic TLS certificates and hardened headers on Caddy with zero exposed host ports.",
+      "liveUrl": "https://pungoyal.github.io/caddy-edge/",
+      "liveLabel": "Read docs",
+      "repoUrl": "https://github.com/pungoyal/caddy-edge",
+      "snippetKind": "caddy",
+      "tags": ["Caddy", "Docker", "GitHub Actions"],
+      "problem": "Self-hosting multiple apps on one Linux box usually turns into fragile hand-edited Nginx configs, port collisions, and broken renewals.",
+      "features": [
+        {
+          "title": "Four lines per app",
+          "body": "Import hardened security headers and point to your container's internal service name — automatic TLS certificates out of the box."
+        },
+        {
+          "title": "Zero exposed host ports",
+          "body": "Apps join a shared Docker network with no host ports published, eliminating port clashes across projects on the same server."
+        },
+        {
+          "title": "Config-checked deploys",
+          "body": "Every push validates the Caddy configuration before reloading so a typo never takes live sites down."
+        }
+      ],
+      "architecture": [
+        "Powers production routing for Souvenir, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
+        "Reusable GitHub Actions workflows separate your private site definitions from the hardened Caddy runtime.",
+        "MIT-licensed, minimal shell & Caddyfile foundation audited in CI."
+      ]
+    }
+  ]
+}
