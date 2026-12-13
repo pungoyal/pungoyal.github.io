@@ -296,7 +296,7 @@ function deckHtml() {
       const primaryUrl = p.liveUrl || briefUrl;
       const primaryLabel = p.liveUrl
         ? `${p.liveUrl.replace("https://", "")} ↗`
-        : `pungoyal.github.io/p/${p.slug}/ ↗`;
+        : `${briefUrl.replace("https://", "")} ↗`;
 
       const visual = p.screenshot
         ? `<div class="win">
