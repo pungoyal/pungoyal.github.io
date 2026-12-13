@@ -222,6 +222,9 @@ function deckToolVisual(p) {
 }
 
 function deckHtml() {
+  const linkedinPath = owner.linkedin
+    .replace(/^https?:\/\/(www\.)?linkedin\.com\//, "")
+    .replace(/\/+$/, "");
   const shotObjPos = {
     alphadesk: "center 20%",
     souvenir: "top center",
@@ -285,7 +288,7 @@ function deckHtml() {
 
       <div class="slide-foot">
         <a href="${esc(owner.siteUrl)}" style="color:#fdba74;font-weight:700">Portfolio: ${esc(owner.siteUrl)}</a>
-        <span><a href="${esc(owner.x)}">x.com/${esc(owner.handle)}</a> · <a href="${esc(owner.github)}">github.com/${esc(owner.handle)}</a></span>
+        <span><a href="${esc(owner.x)}">x.com/${esc(owner.handle)}</a> · <a href="${esc(owner.linkedin)}">linkedin.com/${esc(linkedinPath)}</a> · <a href="${esc(owner.github)}">github.com/${esc(owner.handle)}</a></span>
       </div>
     </section>`;
 
@@ -383,7 +386,7 @@ function deckHtml() {
         <div class="eyebrow">${esc(owner.name)} · @${esc(owner.handle)}</div>
         <h2 class="closing-h">Let’s build something worth shipping.</h2>
         <p class="lead">
-          Always happy to talk shop on ontology-first fintech, local-first cryptography, zero-bloat consumer apps, or anything in this lineup. Best reached on X or GitHub.
+          Always happy to talk shop on ontology-first fintech, local-first cryptography, zero-bloat consumer apps, or anything in this lineup. Best reached on X, LinkedIn, or GitHub.
         </p>
 
         <div class="contact-rows">
@@ -396,6 +399,17 @@ function deckHtml() {
               <div class="c-sub">Fastest place for a DM, product feedback, or shipping threads.</div>
             </div>
             <span class="mono c-go" style="color:#93c5fd">x.com/${esc(owner.handle)} ↗</span>
+          </a>
+
+          <a class="c-row" href="${esc(owner.linkedin)}" style="border-color:#0ea5e9">
+            <div class="c-icon" style="background:#0b2438;border-color:#0ea5e9;color:#7dd3fc">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
+            </div>
+            <div class="c-mid">
+              <div class="c-title">LinkedIn <span class="mono" style="color:#7dd3fc;font-size:16px">/${esc(linkedinPath)}</span></div>
+              <div class="c-sub">Background, work history, advisory chats, and professional intros.</div>
+            </div>
+            <span class="mono c-go" style="color:#7dd3fc">linkedin.com/${esc(linkedinPath)} ↗</span>
           </a>
 
           <a class="c-row" href="${esc(owner.github)}" style="border-color:#f97316">
@@ -621,11 +635,11 @@ function deckHtml() {
     .arch { margin-top: 8px; font-size: 13.3px; line-height: 1.38; color: #a7b1c4; }
 
     /* Closing Contact Slide */
-    .closing-main { display: flex; flex-direction: column; gap: 22px; }
-    .closing-h { margin: 4px 0 0; font-size: 68px; font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; }
-    .contact-rows { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+    .closing-main { display: flex; flex-direction: column; gap: 18px; }
+    .closing-h { margin: 4px 0 0; font-size: 64px; font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; }
+    .contact-rows { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
     .c-row {
-      padding: 20px 22px; border-radius: 18px;
+      padding: 16px 20px; border-radius: 18px;
       background: #10141e; border: 1.5px solid #263044;
       display: flex; align-items: center; gap: 18px;
     }
