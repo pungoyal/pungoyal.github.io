@@ -6,7 +6,7 @@ const DIST = path.join(ROOT, "dist");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
 const CSS = fs.readFileSync(path.join(ROOT, "src/styles.css"), "utf8");
 const { owner, products } = DATA;
-const OG_VERSION = "v3";
+const OG_VERSION = "v4";
 
 const esc = (s) =>
   String(s)
@@ -223,7 +223,7 @@ function contactSection() {
               </div>
               <h3 class="display handle-name" style="margin-top:14px">GitHub</h3>
               <div class="handle-slug">@${esc(owner.handle)}</div>
-              <p class="handle-desc">Open-source code for Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</p>
+              <p class="handle-desc">Open-source code for Vesper, Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</p>
             </div>
             <div class="handle-foot">
               <span>github.com/${esc(owner.handle)}</span>
@@ -273,14 +273,14 @@ function renderIndex() {
   const secondary = products.filter((p) => p.tier === "secondary");
   const ogImg = `${owner.siteUrl}/og/home.png?${OG_VERSION}`;
   const title = `${owner.name} — Shipped Products`;
-  const desc = `${products.length} shipped products led by AlphaDesk, Souvenir, Hexfield, Aangan, Poker, and Pantry — plus Kite CLI, Caddy Edge, and self-hosted Loki/MCP observability.`;
+  const desc = `${products.length} shipped products led by AlphaDesk, Souvenir, Vesper, Hexfield, Poker, Aangan, and Pantry — plus Kite CLI, Caddy Edge, and self-hosted Loki/MCP observability.`;
 
   const flagshipCards = flagships
     .map((p, i) => {
       const isSpotlight = p.tier === "spotlight";
-      const spanClass = isSpotlight ? "card-spotlight card-span-6" : i <= 2 ? "card-span-3" : "card-span-2";
+      const spanClass = isSpotlight ? "card-spotlight card-span-6" : "card-span-3";
       const btnClass = isSpotlight ? "btn-ember" : "btn-cobalt";
-      const btnSize = i > 2 ? " btn-sm" : "";
+      const btnSize = "";
       const href = p.liveUrl || `./p/${p.slug}/`;
       return `
       <article class="card card-accent-${esc(p.accent)} ${spanClass}" data-cat="${esc(p.category)}">
@@ -400,7 +400,7 @@ function renderIndex() {
       </div>
       <div class="ethos-item">
         <h3 class="display"><span style="color:var(--emerald-soft)">◆</span> Privacy &amp; safety by architecture</h3>
-        <p>Explicit broker confirmations, candle-close backstop stops, client-side E2EE trip logs, and zero third-party ad trackers.</p>
+        <p>Explicit broker confirmations, candle-close backstop stops, client-side E2EE apps &amp; P2P chat, and zero third-party ad trackers.</p>
       </div>
       <div class="ethos-item">
         <h3 class="display"><span style="color:var(--ember-soft)">▣</span> Shipped &amp; self-hosted</h3>

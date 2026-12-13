@@ -225,13 +225,14 @@ function deckHtml() {
   const shotObjPos = {
     alphadesk: "center 20%",
     souvenir: "top center",
+    vesper: "center 32%",
     hexfield: "center 22%",
     aangan: "top center",
     poker: "top center",
     pantry: "center 24%",
   };
 
-  const coverMosaic = ["alphadesk", "souvenir", "hexfield", "pantry"].map((slug, idx) => {
+  const coverMosaic = ["alphadesk", "souvenir", "vesper", "hexfield"].map((slug, idx) => {
     const prod = products.find((x) => x.slug === slug);
     const border = idx === 0 ? "#f97316" : "#2a344a";
     return `
@@ -403,7 +404,7 @@ function deckHtml() {
             </div>
             <div class="c-mid">
               <div class="c-title">GitHub <span class="mono" style="color:#fdba74;font-size:16px">@${esc(owner.handle)}</span></div>
-              <div class="c-sub">Open-source code for Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</div>
+              <div class="c-sub">Open-source code for Vesper, Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</div>
             </div>
             <span class="mono c-go" style="color:#fdba74">github.com/${esc(owner.handle)} ↗</span>
           </a>
@@ -490,28 +491,30 @@ function deckHtml() {
       padding: 7px 10px; font-size: 12px; font-weight: 700; color: #e2e8f0;
       background: #10141e; border-top: 1px solid #22293a;
     }
-    .cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .cover-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
     .mini-tile {
-      padding: 13px 16px; border-radius: 14px;
+      padding: 13px 14px; border-radius: 14px;
       background: #10141e; border: 1.5px solid #222a3c;
       display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
     }
     .mini-tile-hero {
-      grid-column: span 2;
+      grid-column: span 3;
       background: #23140b; border-color: #f97316;
       padding: 16px 20px;
     }
-    .tile-left { display: flex; align-items: center; gap: 14px; }
+    .tile-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .tile-num {
-      font-size: 13px; font-weight: 700; color: #8c97ae;
+      font-size: 12px; font-weight: 700; color: #8c97ae;
       background: #181f2e; border: 1px solid #2a344a;
-      padding: 5px 8px; border-radius: 8px;
+      padding: 5px 7px; border-radius: 8px; flex-shrink: 0;
     }
-    .mini-tile-hero .tile-num { background: #381d0c; border-color: #f97316; color: #fdba74; }
-    .mini-tile strong { display: block; font-size: 20px; line-height: 1.15; color: #f3f5f9; }
+    .mini-tile-hero .tile-num { background: #381d0c; border-color: #f97316; color: #fdba74; font-size: 13px; padding: 5px 8px; }
+    .mini-tile strong { display: block; font-size: 18px; line-height: 1.15; color: #f3f5f9; }
     .mini-tile-hero strong { font-size: 24px; color: #fdba74; }
-    .tile-badge { display: block; font-size: 12px; color: #9ca6ba; margin-top: 2px; }
-    .tile-go { font-size: 15px; color: #8c97ae; }
+    .tile-badge { display: block; font-size: 11px; color: #9ca6ba; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-tile-hero .tile-badge { font-size: 12.5px; }
+    .tile-go { font-size: 14px; color: #8c97ae; flex-shrink: 0; }
     .mini-tile-hero .tile-go { color: #fdba74; font-weight: 700; }
 
     /* Product Header */
@@ -663,7 +666,7 @@ async function main() {
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
 
   // Optimize flagship shots to fast web sizes (< 220 KB)
-  for (const name of ["alphadesk.jpg", "souvenir.jpg", "hexfield.jpg", "pantry.jpg"]) {
+  for (const name of ["alphadesk.jpg", "souvenir.jpg", "vesper.jpg", "hexfield.jpg", "pantry.jpg"]) {
     const file = path.join(ROOT, "assets/shots", name);
     const uri = imgDataUri(`assets/shots/${name}`);
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
@@ -691,7 +694,7 @@ async function main() {
   }
   await ogCtx.close();
 
-  // Render clickable 4:5 vertical mobile PDF deck for WhatsApp (Cover + 9 products + Closing Contact = 11 slides)
+  // Render clickable 4:5 vertical mobile PDF deck for WhatsApp (Cover + 10 products + Closing Contact = 12 slides)
   const pdfCtx = await browser.newContext({ viewport: { width: 1080, height: 1350 } });
   const pdfPage = await pdfCtx.newPage();
   await pdfPage.emulateMedia({ media: "screen" });

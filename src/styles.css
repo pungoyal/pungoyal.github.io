@@ -412,7 +412,7 @@ img {
   );
 }
 
-/* Flagship Bento Grid (6-col desktop: Spotlight span 6 -> 2-up span 3 -> 3-up span 2) */
+/* Flagship Bento Grid (6-col desktop: Spotlight span 6 -> 2-up span 3 rows) */
 .flagship-grid {
   display: grid;
   gap: 18px;

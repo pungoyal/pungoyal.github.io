@@ -93,6 +93,46 @@
       ]
     },
     {
+      "slug": "vesper",
+      "name": "Vesper",
+      "category": "consumer",
+      "tier": "flagship",
+      "badge": "E2EE P2P Stranger Chat",
+      "accent": "ember",
+      "tagline": "Speak freely with a stranger — direct WebRTC P2P chat, encrypted rituals, and burn-after-reading notes.",
+      "shortDesc": "Direct browser-to-browser encrypted stranger chat that drops signaling on connect, 5 shared rituals (live & async), RAM-only burn-after-reading Dead-Drop notes, and 50 languages with full RTL — zero accounts, cookies, or logs.",
+      "liveUrl": "https://vesper.vaari.dev",
+      "liveLabel": "Open live",
+      "repoUrl": "https://github.com/pungoyal/vesper",
+      "screenshot": "assets/shots/vesper.jpg",
+      "tags": ["WebRTC P2P", "ECDH + AES-256-GCM", "50 Languages · RTL"],
+      "metrics": [
+        { "value": "0 bytes", "label": "Disk, cookies or logs" },
+        { "value": "256-byte", "label": "Padded E2EE wire frames" },
+        { "value": "50 langs", "label": "Full RTL + 5 rituals" }
+      ],
+      "problem": "Online spaces are saturated with profiles, feeds, trackers, and server-side logs — making it hard to have an unhurried, genuinely private conversation with a stranger.",
+      "features": [
+        {
+          "title": "Direct E2EE P2P chat with signaling drop-off",
+          "body": "Idle tabs open zero WebSockets. On match, browsers exchange non-extractable ECDH P-256 keys inside DTLS, derive an AES-256-GCM session key via HKDF-SHA256, verify a 4-emoji + 8-hex SAS code against MITM, pad every frame to 256-byte buckets, and close the signaling socket."
+        },
+        {
+          "title": "5 encrypted rituals — live or async",
+          "body": "Start a conversation with Question Deck icebreakers, simultaneous Blind Reveal choices, turn-based 3-Word Story co-writing, a Shared Canvas for glowing constellations, or Ambient Room soundscapes — plus local PNG share cards."
+        },
+        {
+          "title": "Burn-after-reading RAM notes & 50 languages",
+          "body": "Leave an anonymous note encrypted in volatile server RAM under a per-boot AES-256-GCM key: atomic exchange pops and burns an earlier stranger's note before sealing yours (making self-delivery impossible), with language-preferred matching across 50 languages including RTL."
+        }
+      ],
+      "architecture": [
+        "Minimal React + TypeScript SPA and stateless Node.js rendezvous server (ws is the sole runtime dependency) with RAM-preloaded static assets, self-hosted fonts under strict CSP, and zero third-party HTTP requests.",
+        "Hardened read-only ARM64 container (cap_drop: ALL, zero volumes) behind Caddy Edge with access logs skipped for zero-IP privacy, optional TURN IP-relay mode, and an opt-in zero-PII /admin aggregate dashboard.",
+        "MIT-licensed open source with SHA-pinned CI, CodeQL, OpenSSF Scorecard, SLSA provenance, and 2-tab Playwright WebRTC E2E tests proving real ICE, matching SAS codes, signaling drop-off, and zero external requests."
+      ]
+    },
+    {
       "slug": "hexfield",
       "name": "Hexfield",
       "category": "consumer",
@@ -133,46 +173,6 @@
       ]
     },
     {
-      "slug": "aangan",
-      "name": "Aangan",
-      "category": "consumer",
-      "tier": "flagship",
-      "badge": "Android TV · ~150 KB",
-      "accent": "gold",
-      "tagline": "A calm, private, ad-free home screen for Android TV and Google TV.",
-      "shortDesc": "Replaces sponsored TV home screens with a fixed 4-app dock, live weather & 36-hour India CPCB AQI, 18+ hand-drawn Indian festival scenes, and family birthdays — in ~150 KB.",
-      "liveUrl": "https://vaari-dev.github.io/aangan/",
-      "liveLabel": "Visit site",
-      "repoUrl": "https://github.com/vaari-dev/aangan",
-      "screenshot": "assets/shots/aangan-diwali.jpg",
-      "tags": ["Pure Java", "~150 KB APK", "Zero Tracking"],
-      "metrics": [
-        { "value": "~150 KB", "label": "Pure Java APK size" },
-        { "value": "18+", "label": "Hand-drawn festival scenes" },
-        { "value": "0", "label": "Ads, accounts or trackers" }
-      ],
-      "problem": "Modern Android TV and Google TV home screens hijack your living room with auto-playing ads, shifting app rows, and constant background telemetry.",
-      "features": [
-        {
-          "title": "Fixed 4-app dock & phone QR setup",
-          "body": "Four favourite apps that never rearrange themselves, plus a clean app grid — scan a QR code from your phone on the same Wi-Fi to configure cities, dock, festivals, and family dates without remote typing."
-        },
-        {
-          "title": "Sky outside & 36-hour India CPCB AQI",
-          "body": "Live weather, UV, sunrise/sunset, moon phase, a 36-hour air-quality trend plotted against safe limits, and the best time window to air out the house."
-        },
-        {
-          "title": "Indian festivals & family celebrations",
-          "body": "Countdowns and hand-drawn scenes for Diwali (diyas, rangoli, fireworks), Holi (gulal), Karwa Chauth (moon through chalni), Eid, Christmas, and 13 more — plus named birthday & anniversary greetings in English or Hindi."
-        }
-      ],
-      "architecture": [
-        "Pure Java Android TV APK weighing ~150 KB with zero ads, zero analytics, zero accounts, and no location permission — uses zero CPU on ordinary days.",
-        "TV serves the phone configuration page itself on LAN only while Settings is open, behind a fresh one-time secret, with local backup export/import for migrating TVs.",
-        "Tested across Sony Bravia and Android TV 9 through Google TV 16, open source under vaari-dev with CI builds and OpenSSF Scorecard checks."
-      ]
-    },
-    {
       "slug": "poker",
       "name": "Poker",
       "category": "consumer",
@@ -210,6 +210,46 @@
         "Deterministic Rust rules engine, fast hand evaluator, Bayesian opponent-range inference, and EV coach compiled to WebAssembly.",
         "Ships as a static offline-capable web app with mid-hand resume and seeded hand verification — zero server compute, hands never leave your device.",
         "Dual-licensed MIT/Apache-2.0 with full Rust test suite and replayable hand histories."
+      ]
+    },
+    {
+      "slug": "aangan",
+      "name": "Aangan",
+      "category": "consumer",
+      "tier": "flagship",
+      "badge": "Android TV · ~150 KB",
+      "accent": "gold",
+      "tagline": "A calm, private, ad-free home screen for Android TV and Google TV.",
+      "shortDesc": "Replaces sponsored TV home screens with a fixed 4-app dock, live weather & 36-hour India CPCB AQI, 18+ hand-drawn Indian festival scenes, and family birthdays — in ~150 KB.",
+      "liveUrl": "https://vaari-dev.github.io/aangan/",
+      "liveLabel": "Visit site",
+      "repoUrl": "https://github.com/vaari-dev/aangan",
+      "screenshot": "assets/shots/aangan-diwali.jpg",
+      "tags": ["Pure Java", "~150 KB APK", "Zero Tracking"],
+      "metrics": [
+        { "value": "~150 KB", "label": "Pure Java APK size" },
+        { "value": "18+", "label": "Hand-drawn festival scenes" },
+        { "value": "0", "label": "Ads, accounts or trackers" }
+      ],
+      "problem": "Modern Android TV and Google TV home screens hijack your living room with auto-playing ads, shifting app rows, and constant background telemetry.",
+      "features": [
+        {
+          "title": "Fixed 4-app dock & phone QR setup",
+          "body": "Four favourite apps that never rearrange themselves, plus a clean app grid — scan a QR code from your phone on the same Wi-Fi to configure cities, dock, festivals, and family dates without remote typing."
+        },
+        {
+          "title": "Sky outside & 36-hour India CPCB AQI",
+          "body": "Live weather, UV, sunrise/sunset, moon phase, a 36-hour air-quality trend plotted against safe limits, and the best time window to air out the house."
+        },
+        {
+          "title": "Indian festivals & family celebrations",
+          "body": "Countdowns and hand-drawn scenes for Diwali (diyas, rangoli, fireworks), Holi (gulal), Karwa Chauth (moon through chalni), Eid, Christmas, and 13 more — plus named birthday & anniversary greetings in English or Hindi."
+        }
+      ],
+      "architecture": [
+        "Pure Java Android TV APK weighing ~150 KB with zero ads, zero analytics, zero accounts, and no location permission — uses zero CPU on ordinary days.",
+        "TV serves the phone configuration page itself on LAN only while Settings is open, behind a fresh one-time secret, with local backup export/import for migrating TVs.",
+        "Tested across Sony Bravia and Android TV 9 through Google TV 16, open source under vaari-dev with CI builds and OpenSSF Scorecard checks."
       ]
     },
     {
@@ -327,7 +367,7 @@
         }
       ],
       "architecture": [
-        "Powers production ingress for AlphaDesk, Souvenir, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
+        "Powers production ingress for AlphaDesk, Souvenir, Vesper, Hexfield, and self-hosted services on ARM64 Linux with nothing installed on the host except Docker.",
         "Reusable GitHub Actions workflows cleanly separate your private site-files repository (hostnames & server) from the public hardened Caddy runtime.",
         "MIT-licensed, minimal Caddyfile & shell foundation audited continuously in CI."
       ]
