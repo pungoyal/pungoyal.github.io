@@ -179,8 +179,8 @@
       "tier": "flagship",
       "badge": "Rust WebAssembly Trainer",
       "accent": "emerald",
-      "tagline": "A heads-up No-Limit Hold'em trainer that runs 100% client-side in your browser.",
-      "shortDesc": "Face four hidden home-game archetypes while a Bayesian coach maps their 169-hand range, quizzes your reads before you act, prices every bet in BB, and drills your costliest leaks.",
+      "tagline": "A heads-up No-Limit Hold'em exploitative trainer that runs 100% client-side in your browser.",
+      "shortDesc": "Face hidden home-game archetypes or custom-fitted friends on a zero-void decision instrument: Bayesian street funnel, 2D read compass, in-place EV spectrum priced in % of pot, and 169-hand range anatomy.",
       "liveUrl": "https://pungoyal.github.io/poker/",
       "liveLabel": "Play live",
       "repoUrl": "https://github.com/pungoyal/poker",
@@ -189,21 +189,21 @@
       "metrics": [
         { "value": "100%", "label": "Offline Rust WASM" },
         { "value": "169", "label": "Live Bayesian hand grid" },
-        { "value": "4", "label": "Mystery home-game styles" }
+        { "value": "4 + Lab", "label": "Mystery & custom friends" }
       ],
       "problem": "Poker solvers are expensive, opaque desktop tools that teach abstract theory instead of helping you read and exploit real home-game players.",
       "features": [
         {
-          "title": "Mystery home-game archetypes",
-          "body": "Play against a hidden regular, calling station, nit, or maniac — read their leaks from live raise/fold/call stats, adjust mid-session, and identify them when the session ends."
+          "title": "Zero-void decision instrument & 2D read compass",
+          "body": "Replaces empty felt with a Bayesian street funnel, a 2D Loose/Tight × Passive/Aggressive compass for reading Mystery opponents, and a Home-Game Friend Lab to fit custom bots from real logged hand counts."
         },
         {
-          "title": "Adaptive Socratic coach & 169-hand grid",
-          "body": "Before you act, teach mode quizzes the exact skill you miss most (range reading, equity, pot odds, outs, fold equity), then prices every fold, check, call, and bet size in big blinds."
+          "title": "In-place EV spectrum & response-colored range grid",
+          "body": "Before you act, Teach mode quizzes the skill you miss most; after you act, the action columns morph into an EV waterfall priced in % of pot while the 13×13 grid color-codes Fold, Call, and Raise responses."
         },
         {
           "title": "Cross-session leak drills & optional Claude tutor",
-          "body": "Saves hands locally, surfaces your costliest recurring mistakes as one-tap practice drills, and optionally lets Claude explain reviews using only the engine's exact math."
+          "body": "Tracks EV bleed per 100 hands locally in IndexedDB, turns your costliest recurring mistakes into one-tap drill decks, and optionally streams engine-grounded Claude coaching using your own API key."
         }
       ],
       "architecture": [
