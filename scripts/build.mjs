@@ -77,13 +77,6 @@ function analyticsHead() {
   return `\n  <script defer src="${esc(a.scriptUrl)}" data-website-id="${esc(a.websiteId)}"${domainsAttr}></script>`;
 }
 
-// Encode email into reversed XOR-shifted char codes so no plaintext address or mailto: appears in static HTML.
-function encodeEmailPayload() {
-  const raw = `${owner.emailParts.user}@${owner.emailParts.domain}`;
-  const key = 42;
-  return Array.from(raw, (ch) => ch.charCodeAt(0) ^ key).reverse().join(",");
-}
-
 function themeBootstrap() {
   return `<script>(function(){try{var t=localStorage.getItem("pg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>`;
 }
@@ -117,63 +110,6 @@ function pageScript() {
         });
       });
     }
-    var clock=document.getElementById("ist-clock");
-    if(clock){
-      function tick(){
-        try{
-          var now=new Date();
-          var t=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
-          var d=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short"}).format(now).toUpperCase();
-          clock.textContent=t+" IST · "+d;
-        }catch(e){}
-      }
-      tick();
-      setInterval(tick,30000);
-    }
-    var copyBtn=document.getElementById("copy-handle");
-    if(copyBtn){
-      copyBtn.addEventListener("click",function(){
-        var val=copyBtn.getAttribute("data-copy")||"@pungoyal";
-        if(navigator.clipboard&&navigator.clipboard.writeText){
-          navigator.clipboard.writeText(val).catch(function(){});
-        }
-        copyBtn.setAttribute("data-copied","true");
-        copyBtn.textContent="✓ Copied "+val;
-        setTimeout(function(){
-          copyBtn.removeAttribute("data-copied");
-          copyBtn.textContent="Copy "+val;
-        },2200);
-      });
-    }
-    var emailBtn=document.getElementById("reveal-email");
-    if(emailBtn){
-      var decoded=null;
-      emailBtn.addEventListener("click",function(){
-        if(!decoded){
-          var raw=emailBtn.getAttribute("data-e")||"";
-          decoded=raw.split(",").reverse().map(function(n){return String.fromCharCode((+n)^42);}).join("");
-          var out=document.getElementById("email-value");
-          if(out){
-            out.textContent=decoded;
-            out.setAttribute("data-revealed","true");
-          }
-          var compose=document.getElementById("compose-email");
-          if(compose){
-            compose.setAttribute("href","mai"+"lto:"+decoded);
-            compose.classList.remove("hidden");
-          }
-        }
-        if(navigator.clipboard&&navigator.clipboard.writeText){
-          navigator.clipboard.writeText(decoded).catch(function(){});
-        }
-        emailBtn.setAttribute("data-copied","true");
-        emailBtn.textContent="✓ Copied email";
-        setTimeout(function(){
-          emailBtn.removeAttribute("data-copied");
-          emailBtn.textContent="Copy email";
-        },2200);
-      });
-    }
   })();
   </script>`;
 }
@@ -189,10 +125,14 @@ function topbar(prefix = "") {
       <nav class="nav-links" aria-label="Primary">
         <a href="${prefix}#products">Products</a>
         <a href="${prefix}#tools-section">Tools &amp; Infra</a>
-        <a href="${prefix}#contact">Contact</a>
       </nav>
       <div class="top-actions">
-        <a href="${prefix}#contact" class="btn btn-sm btn-emerald-outline">Say hello</a>
+        <a href="${esc(owner.x)}" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter" title="X / Twitter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="${esc(owner.linkedin)}" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
+        </a>
         <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
           ◐
         </button>
@@ -201,153 +141,16 @@ function topbar(prefix = "") {
   </header>`;
 }
 
-function contactSection() {
-  const names = products.map((p) => p.name).join(", ");
-  const waText = encodeURIComponent(
-    `${owner.name} — ${products.length} shipped products (${names}): ${owner.siteUrl}`,
-  );
-  const linkedinPath = owner.linkedin
-    .replace(/^https?:\/\/(www\.)?linkedin\.com\//, "")
-    .replace(/\/+$/, "");
-  return `
-    <section id="contact" class="contact-section" aria-labelledby="contact-title">
-      <div class="contact-shell">
-        <div class="contact-telemetry">
-          <div class="telemetry-live">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Direct Line · ${esc(owner.location)}</span>
-          </div>
-          <div class="telemetry-clock">
-            <span id="ist-clock" class="clock-pill">IST</span>
-            <span>Ideas · Feedback · Collab</span>
-          </div>
-        </div>
-
-        <div class="contact-head">
-          <div>
-            <h2 id="contact-title" class="display">Let’s build something worth shipping.</h2>
-            <p class="contact-lead">
-              Always happy to talk shop on ontology-first fintech, local-first cryptography, zero-bloat consumer apps, or anything in this lineup. Best reached on X, LinkedIn, or GitHub.
-            </p>
-          </div>
-          <div class="contact-quick">
-            <button id="copy-handle" type="button" class="btn btn-sm btn-line copy-btn" data-copy="@${esc(owner.handle)}">
-              Copy @${esc(owner.handle)}
-            </button>
-            <a href="https://wa.me/?text=${waText}" class="btn btn-sm btn-emerald-outline">
-              Share on WhatsApp ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <a href="${esc(owner.x)}" class="handle-card handle-card-x" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="handle-top">
-                <span class="handle-icon" aria-hidden="true">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </span>
-                <span class="handle-arrow" aria-hidden="true">↗</span>
-              </div>
-              <h3 class="display handle-name" style="margin-top:14px">X / Twitter</h3>
-              <div class="handle-slug">@${esc(owner.handle)}</div>
-              <p class="handle-desc">Fastest place for a DM, product feedback, or shipping threads.</p>
-            </div>
-            <div class="handle-foot">
-              <span>x.com/${esc(owner.handle)}</span>
-              <span style="color:var(--cobalt-soft)">Fastest reply</span>
-            </div>
-          </a>
-
-          <a href="${esc(owner.linkedin)}" class="handle-card handle-card-li" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="handle-top">
-                <span class="handle-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
-                </span>
-                <span class="handle-arrow" aria-hidden="true">↗</span>
-              </div>
-              <h3 class="display handle-name" style="margin-top:14px">LinkedIn</h3>
-              <div class="handle-slug">/${esc(linkedinPath)}</div>
-              <p class="handle-desc">Background, work history, advisory chats, and professional intros.</p>
-            </div>
-            <div class="handle-foot">
-              <span>linkedin.com/${esc(linkedinPath)}</span>
-              <span style="color:var(--sky-soft)">Work &amp; bio</span>
-            </div>
-          </a>
-
-          <a href="${esc(owner.github)}" class="handle-card handle-card-gh" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="handle-top">
-                <span class="handle-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
-                </span>
-                <span class="handle-arrow" aria-hidden="true">↗</span>
-              </div>
-              <h3 class="display handle-name" style="margin-top:14px">GitHub</h3>
-              <div class="handle-slug">@${esc(owner.handle)}</div>
-              <p class="handle-desc">Open-source code for Vesper, Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</p>
-            </div>
-            <div class="handle-foot">
-              <span>github.com/${esc(owner.handle)}</span>
-              <span style="color:var(--ember-soft)">Personal repos</span>
-            </div>
-          </a>
-
-          <a href="${esc(owner.orgGithub)}" class="handle-card handle-card-org" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="handle-top">
-                <span class="handle-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-                </span>
-                <span class="handle-arrow" aria-hidden="true">↗</span>
-              </div>
-              <h3 class="display handle-name" style="margin-top:14px">vaari.dev</h3>
-              <div class="handle-slug">@vaari-dev</div>
-              <p class="handle-desc">Product studio home of AlphaDesk, Aangan, Pantry, and shared self-hosted infra.</p>
-            </div>
-            <div class="handle-foot">
-              <span>github.com/vaari-dev</span>
-              <span style="color:var(--emerald-soft)">Studio org</span>
-            </div>
-          </a>
-        </div>
-
-        <div class="email-strip" aria-label="Direct email">
-          <div class="email-strip-left">
-            <span class="handle-icon email-icon" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </span>
-            <div style="min-width:0">
-              <div class="email-label">Direct Email</div>
-              <div id="email-value" class="email-value">Protected from spam bots · click to reveal &amp; copy</div>
-            </div>
-          </div>
-          <div class="email-actions">
-            <button id="reveal-email" type="button" class="btn btn-sm btn-line email-btn" data-e="${esc(encodeEmailPayload())}">
-              Reveal email
-            </button>
-            <a id="compose-email" href="#contact" class="btn btn-sm btn-emerald-outline hidden">
-              Open mail app ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>`;
-}
-
-function footer(prefix = "") {
+function footer() {
   return `
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span><strong style="color:var(--ink)">${esc(owner.name)}</strong> · ${esc(owner.location)}</span>
       <div class="footer-links">
-        <a href="${prefix}#contact">Contact</a>
-        <a href="${esc(owner.x)}">X</a>
-        <a href="${esc(owner.linkedin)}">LinkedIn</a>
-        <a href="${esc(owner.github)}">GitHub</a>
-        <a href="${esc(owner.orgGithub)}">vaari-dev</a>
+        <a href="${esc(owner.x)}" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="${esc(owner.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${esc(owner.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${esc(owner.orgGithub)}" target="_blank" rel="noopener noreferrer">vaari-dev</a>
       </div>
     </div>
   </footer>`;
@@ -492,10 +295,8 @@ function renderIndex() {
         <p>Built for daily use across Web, TV, Telegram, and terminal — deployed with Sigstore provenance, Caddy Edge, and Loki MCP observability.</p>
       </div>
     </section>
-
-    ${contactSection()}
   </main>
-  ${footer("")}
+  ${footer()}
   ${pageScript()}
 </body>
 </html>`;
@@ -597,21 +398,12 @@ function renderBrief(p, index) {
       </section>
     </div>
 
-    <div class="brief-contact-nudge">
-      <span>Curious about <strong style="color:var(--ink)">${esc(p.name)}</strong> or want to trade notes?</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a href="${esc(owner.x)}" class="btn btn-sm btn-line">DM @${esc(owner.handle)} on X ↗</a>
-        <a href="${esc(owner.linkedin)}" class="btn btn-sm btn-line" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="../../#contact" class="btn btn-sm btn-emerald-outline">Contact →</a>
-      </div>
-    </div>
-
     <nav class="brief-nav" aria-label="Other products">
       <a href="../${esc(prev.slug)}/" class="btn btn-sm btn-line">← ${esc(prev.name)}</a>
       <a href="../${esc(next.slug)}/" class="btn btn-sm btn-line">${esc(next.name)} →</a>
     </nav>
   </main>
-  ${footer("../../")}
+  ${footer()}
   ${pageScript()}
 </body>
 </html>`;
