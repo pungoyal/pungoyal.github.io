@@ -7,8 +7,11 @@ a `4:5` mobile PDF deck (`deck.pdf`).
 ## Build
 
 ```sh
-node scripts/build.mjs          # builds dist/ from data/products.json
+node scripts/build.mjs          # builds dist/ from data/products.json and content/writing/*.md
 ```
+
+Long-form essays live as Markdown files with frontmatter in `content/writing/` and build to `/writing/` and `/writing/<slug>/`.
+The interactive essay brain map is generated from `content/brain-map.md` and builds to `/writing/map/`.
 
 To regenerate Open Graph PNGs (`assets/og/*.png`) and the `4:5` WhatsApp PDF
 deck (`assets/deck.pdf`) using Playwright:
