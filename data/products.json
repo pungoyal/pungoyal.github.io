@@ -9,7 +9,16 @@
     "github": "https://github.com/pungoyal",
     "orgGithub": "https://github.com/vaari-dev",
     "x": "https://x.com/pungoyal",
-    "linkedin": "https://www.linkedin.com/in/goyalpuneet/"
+    "linkedin": "https://www.linkedin.com/in/goyalpuneet/",
+    "emailParts": {
+      "user": "puneet",
+      "domain": "vaari.dev"
+    },
+    "analytics": {
+      "scriptUrl": "https://stats.vaari.dev/pulse.js",
+      "websiteId": "09b3bc8d-86f3-4b8b-a3ce-54439d560179",
+      "domains": "www.vaari.dev,vaari.dev"
+    }
   },
   "products": [
     {
