@@ -163,6 +163,9 @@ function contactSection() {
   const waText = encodeURIComponent(
     `${owner.name} — ${products.length} shipped products (${names}): ${owner.siteUrl}`,
   );
+  const linkedinPath = owner.linkedin
+    .replace(/^https?:\/\/(www\.)?linkedin\.com\//, "")
+    .replace(/\/+$/, "");
   return `
     <section id="contact" class="contact-section" aria-labelledby="contact-title">
       <div class="contact-shell">
@@ -181,7 +184,7 @@ function contactSection() {
           <div>
             <h2 id="contact-title" class="display">Let’s build something worth shipping.</h2>
             <p class="contact-lead">
-              Always happy to talk shop on ontology-first fintech, local-first cryptography, zero-bloat consumer apps, or anything in this lineup. Best reached on X or GitHub.
+              Always happy to talk shop on ontology-first fintech, local-first cryptography, zero-bloat consumer apps, or anything in this lineup. Best reached on X, LinkedIn, or GitHub.
             </p>
           </div>
           <div class="contact-quick">
@@ -210,6 +213,24 @@ function contactSection() {
             <div class="handle-foot">
               <span>x.com/${esc(owner.handle)}</span>
               <span style="color:var(--cobalt-soft)">Fastest reply</span>
+            </div>
+          </a>
+
+          <a href="${esc(owner.linkedin)}" class="handle-card handle-card-li" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="handle-top">
+                <span class="handle-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
+                </span>
+                <span class="handle-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="display handle-name" style="margin-top:14px">LinkedIn</h3>
+              <div class="handle-slug">/${esc(linkedinPath)}</div>
+              <p class="handle-desc">Background, work history, advisory chats, and professional intros.</p>
+            </div>
+            <div class="handle-foot">
+              <span>linkedin.com/${esc(linkedinPath)}</span>
+              <span style="color:var(--sky-soft)">Work &amp; bio</span>
             </div>
           </a>
 
@@ -261,6 +282,7 @@ function footer(prefix = "") {
       <div class="footer-links">
         <a href="${prefix}#contact">Contact</a>
         <a href="${esc(owner.x)}">X</a>
+        <a href="${esc(owner.linkedin)}">LinkedIn</a>
         <a href="${esc(owner.github)}">GitHub</a>
         <a href="${esc(owner.orgGithub)}">vaari-dev</a>
       </div>
@@ -516,6 +538,7 @@ function renderBrief(p, index) {
       <span>Curious about <strong style="color:var(--ink)">${esc(p.name)}</strong> or want to trade notes?</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <a href="${esc(owner.x)}" class="btn btn-sm btn-line">DM @${esc(owner.handle)} on X ↗</a>
+        <a href="${esc(owner.linkedin)}" class="btn btn-sm btn-line" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="../../#contact" class="btn btn-sm btn-emerald-outline">Contact →</a>
       </div>
     </div>

@@ -12,6 +12,9 @@
   --cobalt: #2563eb;
   --cobalt-soft: #93c5fd;
   --cobalt-tint: #132240;
+  --sky: #0ea5e9;
+  --sky-soft: #7dd3fc;
+  --sky-tint: #0b2438;
   --ember: #f97316;
   --on-ember: #07090e;
   --ember-soft: #fdba74;
@@ -44,6 +47,9 @@
   --cobalt: #2563eb;
   --cobalt-soft: #1d4ed8;
   --cobalt-tint: #e8f0fe;
+  --sky: #0284c7;
+  --sky-soft: #0369a1;
+  --sky-tint: #e6f4fe;
   --ember: #c2410c;
   --on-ember: #ffffff;
   --ember-soft: #9a3412;
@@ -823,9 +829,9 @@ img {
   gap: 14px;
 }
 
-@media (min-width: 780px) {
+@media (min-width: 680px) {
   .contact-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 }
@@ -851,6 +857,11 @@ img {
 .handle-card-x:hover {
   border-color: color-mix(in oklab, var(--cobalt) 65%, var(--line));
   box-shadow: 0 14px 32px -18px color-mix(in oklab, var(--cobalt) 45%, transparent);
+}
+
+.handle-card-li:hover {
+  border-color: color-mix(in oklab, var(--sky) 65%, var(--line));
+  box-shadow: 0 14px 32px -18px color-mix(in oklab, var(--sky) 45%, transparent);
 }
 
 .handle-card-gh:hover {
@@ -887,6 +898,12 @@ img {
   color: var(--cobalt-soft);
   background: var(--cobalt-tint);
   border-color: color-mix(in oklab, var(--cobalt) 35%, var(--line));
+}
+
+.handle-card-li .handle-icon {
+  color: var(--sky-soft);
+  background: var(--sky-tint);
+  border-color: color-mix(in oklab, var(--sky) 35%, var(--line));
 }
 
 .handle-card-gh .handle-icon {
@@ -946,8 +963,10 @@ img {
 
 .handle-foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 4px 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
