@@ -70,6 +70,20 @@ function fontsHead() {
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />`;
 }
 
+function analyticsHead() {
+  const a = owner.analytics;
+  if (!a?.scriptUrl || !a?.websiteId) return "";
+  const domainsAttr = a.domains ? ` data-domains="${esc(a.domains)}"` : "";
+  return `\n  <script defer src="${esc(a.scriptUrl)}" data-website-id="${esc(a.websiteId)}"${domainsAttr}></script>`;
+}
+
+// Encode email into reversed XOR-shifted char codes so no plaintext address or mailto: appears in static HTML.
+function encodeEmailPayload() {
+  const raw = `${owner.emailParts.user}@${owner.emailParts.domain}`;
+  const key = 42;
+  return Array.from(raw, (ch) => ch.charCodeAt(0) ^ key).reverse().join(",");
+}
+
 function themeBootstrap() {
   return `<script>(function(){try{var t=localStorage.getItem("pg-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>`;
 }
@@ -128,6 +142,35 @@ function pageScript() {
         setTimeout(function(){
           copyBtn.removeAttribute("data-copied");
           copyBtn.textContent="Copy "+val;
+        },2200);
+      });
+    }
+    var emailBtn=document.getElementById("reveal-email");
+    if(emailBtn){
+      var decoded=null;
+      emailBtn.addEventListener("click",function(){
+        if(!decoded){
+          var raw=emailBtn.getAttribute("data-e")||"";
+          decoded=raw.split(",").reverse().map(function(n){return String.fromCharCode((+n)^42);}).join("");
+          var out=document.getElementById("email-value");
+          if(out){
+            out.textContent=decoded;
+            out.setAttribute("data-revealed","true");
+          }
+          var compose=document.getElementById("compose-email");
+          if(compose){
+            compose.setAttribute("href","mai"+"lto:"+decoded);
+            compose.classList.remove("hidden");
+          }
+        }
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(decoded).catch(function(){});
+        }
+        emailBtn.setAttribute("data-copied","true");
+        emailBtn.textContent="✓ Copied email";
+        setTimeout(function(){
+          emailBtn.removeAttribute("data-copied");
+          emailBtn.textContent="Copy email";
         },2200);
       });
     }
@@ -270,6 +313,26 @@ function contactSection() {
             </div>
           </a>
         </div>
+
+        <div class="email-strip" aria-label="Direct email">
+          <div class="email-strip-left">
+            <span class="handle-icon email-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <div style="min-width:0">
+              <div class="email-label">Direct Email</div>
+              <div id="email-value" class="email-value">Protected from spam bots · click to reveal &amp; copy</div>
+            </div>
+          </div>
+          <div class="email-actions">
+            <button id="reveal-email" type="button" class="btn btn-sm btn-line email-btn" data-e="${esc(encodeEmailPayload())}">
+              Reveal email
+            </button>
+            <a id="compose-email" href="#contact" class="btn btn-sm btn-emerald-outline hidden">
+              Open mail app ↗
+            </a>
+          </div>
+        </div>
       </div>
     </section>`;
 }
@@ -376,7 +439,7 @@ function renderIndex() {
   <meta name="twitter:description" content="${esc(desc)}" />
   <meta name="twitter:image" content="${esc(ogImg)}" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%23f97316'%3EP%3C/text%3E%3C/svg%3E" />
-  ${fontsHead()}
+  ${fontsHead()}${analyticsHead()}
   <style>${CSS}</style>
   ${themeBootstrap()}
 </head>
@@ -479,7 +542,7 @@ function renderBrief(p, index) {
   <meta name="twitter:description" content="${esc(p.tagline)}" />
   <meta name="twitter:image" content="${esc(ogImg)}" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='16' fill='%23f97316'%3EP%3C/text%3E%3C/svg%3E" />
-  ${fontsHead()}
+  ${fontsHead()}${analyticsHead()}
   <style>${CSS}</style>
   ${themeBootstrap()}
 </head>

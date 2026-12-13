@@ -225,6 +225,7 @@ function deckHtml() {
   const linkedinPath = owner.linkedin
     .replace(/^https?:\/\/(www\.)?linkedin\.com\//, "")
     .replace(/\/+$/, "");
+  const ownerEmail = `${owner.emailParts.user}@${owner.emailParts.domain}`;
   const shotObjPos = {
     alphadesk: "center 20%",
     souvenir: "top center",
@@ -392,10 +393,10 @@ function deckHtml() {
         <div class="contact-rows">
           <a class="c-row" href="${esc(owner.x)}" style="border-color:#2563eb">
             <div class="c-icon" style="background:#0e1a33;border-color:#2563eb;color:#93c5fd">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             </div>
             <div class="c-mid">
-              <div class="c-title">X / Twitter <span class="mono" style="color:#93c5fd;font-size:16px">@${esc(owner.handle)}</span></div>
+              <div class="c-title">X / Twitter <span class="mono" style="color:#93c5fd;font-size:15px">@${esc(owner.handle)}</span></div>
               <div class="c-sub">Fastest place for a DM, product feedback, or shipping threads.</div>
             </div>
             <span class="mono c-go" style="color:#93c5fd">x.com/${esc(owner.handle)} ↗</span>
@@ -403,10 +404,10 @@ function deckHtml() {
 
           <a class="c-row" href="${esc(owner.linkedin)}" style="border-color:#0ea5e9">
             <div class="c-icon" style="background:#0b2438;border-color:#0ea5e9;color:#7dd3fc">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
             </div>
             <div class="c-mid">
-              <div class="c-title">LinkedIn <span class="mono" style="color:#7dd3fc;font-size:16px">/${esc(linkedinPath)}</span></div>
+              <div class="c-title">LinkedIn <span class="mono" style="color:#7dd3fc;font-size:15px">/${esc(linkedinPath)}</span></div>
               <div class="c-sub">Background, work history, advisory chats, and professional intros.</div>
             </div>
             <span class="mono c-go" style="color:#7dd3fc">linkedin.com/${esc(linkedinPath)} ↗</span>
@@ -414,10 +415,10 @@ function deckHtml() {
 
           <a class="c-row" href="${esc(owner.github)}" style="border-color:#f97316">
             <div class="c-icon" style="background:#23140b;border-color:#f97316;color:#fdba74">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
             </div>
             <div class="c-mid">
-              <div class="c-title">GitHub <span class="mono" style="color:#fdba74;font-size:16px">@${esc(owner.handle)}</span></div>
+              <div class="c-title">GitHub <span class="mono" style="color:#fdba74;font-size:15px">@${esc(owner.handle)}</span></div>
               <div class="c-sub">Open-source code for Vesper, Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</div>
             </div>
             <span class="mono c-go" style="color:#fdba74">github.com/${esc(owner.handle)} ↗</span>
@@ -425,13 +426,24 @@ function deckHtml() {
 
           <a class="c-row" href="${esc(owner.orgGithub)}" style="border-color:#10b981">
             <div class="c-icon" style="background:#082118;border-color:#10b981;color:#6ee7b7">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
             </div>
             <div class="c-mid">
-              <div class="c-title">vaari.dev <span class="mono" style="color:#6ee7b7;font-size:16px">@vaari-dev</span></div>
+              <div class="c-title">vaari.dev <span class="mono" style="color:#6ee7b7;font-size:15px">@vaari-dev</span></div>
               <div class="c-sub">Product studio home of AlphaDesk, Aangan, Pantry, and shared self-hosted infra.</div>
             </div>
             <span class="mono c-go" style="color:#6ee7b7">github.com/vaari-dev ↗</span>
+          </a>
+
+          <a class="c-row" href="mailto:${esc(ownerEmail)}" style="border-color:#fbbf24">
+            <div class="c-icon" style="background:#211909;border-color:#fbbf24;color:#fde68a">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="c-mid">
+              <div class="c-title">Direct Email <span class="mono" style="color:#fde68a;font-size:15px">${esc(ownerEmail)}</span></div>
+              <div class="c-sub">Direct inbox for deeper product notes, collaborations, or intros.</div>
+            </div>
+            <span class="mono c-go" style="color:#fde68a">${esc(ownerEmail)} ↗</span>
           </a>
         </div>
 
@@ -635,27 +647,27 @@ function deckHtml() {
     .arch { margin-top: 8px; font-size: 13.3px; line-height: 1.38; color: #a7b1c4; }
 
     /* Closing Contact Slide */
-    .closing-main { display: flex; flex-direction: column; gap: 18px; }
-    .closing-h { margin: 4px 0 0; font-size: 64px; font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; }
-    .contact-rows { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+    .closing-main { display: flex; flex-direction: column; gap: 15px; }
+    .closing-h { margin: 4px 0 0; font-size: 58px; font-weight: 700; line-height: 1.03; letter-spacing: -0.025em; }
+    .contact-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
     .c-row {
-      padding: 16px 20px; border-radius: 18px;
+      padding: 13px 18px; border-radius: 16px;
       background: #10141e; border: 1.5px solid #263044;
-      display: flex; align-items: center; gap: 18px;
+      display: flex; align-items: center; gap: 16px;
     }
     .c-icon {
-      width: 56px; height: 56px; border-radius: 14px; border: 1.5px solid #263044;
+      width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid #263044;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .c-mid { flex: 1; }
-    .c-title { font-size: 22px; font-weight: 700; color: #f3f5f9; display: flex; align-items: baseline; gap: 10px; }
-    .c-sub { margin-top: 4px; font-size: 15px; color: #a7b1c4; line-height: 1.38; }
+    .c-title { font-size: 20px; font-weight: 700; color: #f3f5f9; display: flex; align-items: baseline; gap: 10px; }
+    .c-sub { margin-top: 3px; font-size: 14px; color: #a7b1c4; line-height: 1.35; }
     .c-go {
-      font-size: 14px; font-weight: 700; padding: 9px 14px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 700; padding: 8px 13px; border-radius: 999px;
       background: #141a27; border: 1px solid #2a344a; white-space: nowrap;
     }
     .site-banner {
-      margin-top: 6px; padding: 22px 26px; border-radius: 18px;
+      margin-top: 4px; padding: 18px 24px; border-radius: 16px;
       background: #23140b; border: 2px solid #f97316;
       display: flex; align-items: center; justify-content: space-between;
     }
