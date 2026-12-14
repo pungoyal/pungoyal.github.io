@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -686,6 +687,84 @@ function deckHtml() {
   </style></head><body>${cover}${slides}${closing}</body></html>`;
 }
 
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(data.length, 0);
+  head.write(type, 4, 4, "ascii");
+  const crcBuf = Buffer.alloc(4);
+  crcBuf.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])), 0);
+  return Buffer.concat([head, data, crcBuf]);
+}
+
+// Losslessly recompress an 8-bit RGB/RGBA PNG with Sub filter + zlib level 9 when Playwright's output exceeds 300 KB.
+function recompressPngIfOversized(filePath, maxBytes = 300_000) {
+  const buf = fs.readFileSync(filePath);
+  if (buf.length <= maxBytes) return;
+  let pos = 8;
+  let ihdr = null;
+  const idats = [];
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.subarray(pos + 4, pos + 8).toString("ascii");
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR") ihdr = data;
+    else if (type === "IDAT") idats.push(data);
+    pos += 12 + len;
+  }
+  if (!ihdr || ihdr[8] !== 8 || (ihdr[9] !== 2 && ihdr[9] !== 6)) return;
+  const w = ihdr.readUInt32BE(0);
+  const h = ihdr.readUInt32BE(4);
+  const bpp = ihdr[9] === 6 ? 4 : 3;
+  const stride = w * bpp;
+  const raw = zlib.inflateSync(Buffer.concat(idats));
+  const pixels = Buffer.alloc(h * stride);
+  const paeth = (a, b, c) => {
+    const p = a + b - c;
+    const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+    return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+  };
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)];
+    const src = y * (stride + 1) + 1;
+    const dst = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const v = raw[src + x];
+      const a = x >= bpp ? pixels[dst + x - bpp] : 0;
+      const b = y > 0 ? pixels[dst - stride + x] : 0;
+      const c = x >= bpp && y > 0 ? pixels[dst - stride + x - bpp] : 0;
+      pixels[dst + x] =
+        f === 1 ? (v + a) & 255 :
+        f === 2 ? (v + b) & 255 :
+        f === 3 ? (v + ((a + b) >> 1)) & 255 :
+        f === 4 ? (v + paeth(a, b, c)) & 255 : v;
+    }
+  }
+  const sub = Buffer.alloc(h * (stride + 1));
+  for (let y = 0; y < h; y++) {
+    sub[y * (stride + 1)] = 1;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? pixels[y * stride + x - bpp] : 0;
+      sub[y * (stride + 1) + 1 + x] = (pixels[y * stride + x] - a) & 255;
+    }
+  }
+  const out = Buffer.concat([
+    buf.subarray(0, 8),
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", zlib.deflateSync(sub, { level: 9 })),
+    pngChunk("IEND", Buffer.alloc(0)),
+  ]);
+  if (out.length < buf.length) fs.writeFileSync(filePath, out);
+}
+
 async function main() {
   const ogDir = path.join(ROOT, "assets/og");
   fs.mkdirSync(ogDir, { recursive: true });
@@ -710,6 +789,7 @@ async function main() {
     await ogPage.setContent(html, { waitUntil: "load" });
     const outPath = path.join(ogDir, outName);
     await ogPage.screenshot({ path: outPath, type: "png" });
+    recompressPngIfOversized(outPath);
     const kb = Math.round(fs.statSync(outPath).size / 1024);
     console.log(`OG ${outName}: ${kb} KB`);
   };
