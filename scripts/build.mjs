@@ -6,7 +6,7 @@ const DIST = path.join(ROOT, "dist");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
 const CSS = fs.readFileSync(path.join(ROOT, "src/styles.css"), "utf8");
 const { owner, products } = DATA;
-const OG_VERSION = "v4";
+const OG_VERSION = "v5";
 
 const esc = (s) =>
   String(s)
@@ -284,7 +284,7 @@ function renderIndex() {
     <section class="ethos" aria-label="Engineering principles">
       <div class="ethos-item">
         <h3 class="display"><span style="color:var(--cobalt-soft)">⚡</span> Zero bloat</h3>
-        <p>~150 KB Android TV APKs, zero-dependency Python servers, and client-side Rust WASM. Every kilobyte earns its keep.</p>
+        <p>~150 KB Android TV APKs, lean Rust services with zero-build frontends, and client-side Rust WASM. Every kilobyte earns its keep.</p>
       </div>
       <div class="ethos-item">
         <h3 class="display"><span style="color:var(--emerald-soft)">◆</span> Privacy &amp; safety by architecture</h3>

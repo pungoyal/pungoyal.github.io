@@ -28,37 +28,37 @@
       "tier": "spotlight",
       "badge": "#1 Focus · Wealth & Trading Desk",
       "accent": "ember",
-      "tagline": "Know what you own, what it costs you, and take risk-sized trades on your own Zerodha.",
-      "shortDesc": "Opens up Indian mutual funds company-by-company for true overlap, annual fee drag, and tax standing — and turns analyst Telegram/TradingView calls into risk-sized, stop-watched execution on your own Zerodha.",
+      "tagline": "Know what you own, what it costs you — household wealth, SGBs, per-PAN tax, and risk-sized trading on your own broker.",
+      "shortDesc": "Opens up your household’s Indian mutual funds company-by-company alongside direct shares, Sovereign Gold Bonds, fee drag, and per-PAN tax — and turns analyst Telegram/TradingView calls into risk-sized, multi-account execution on your own broker.",
       "liveUrl": "https://alphadesk.vaari.dev",
       "liveLabel": "Open live",
       "repoUrl": null,
       "repoNote": "Private repo · vaari-dev",
       "screenshot": "assets/shots/alphadesk.jpg",
-      "tags": ["Ontology · TypeScript", "Zerodha Kite", "Dual-LLM Verification", "Postgres"],
+      "tags": ["Ontology · Node 26", "Household & Per-PAN", "Dual-LLM Verification", "Postgres"],
       "metrics": [
+        { "value": "Multi-PAN", "label": "Household wealth & trades" },
         { "value": "2-model", "label": "Independent post consensus" },
-        { "value": "08:35 IST", "label": "Pre-open pulse brief" },
         { "value": "4-step", "label": "Broker trust ladder" }
       ],
-      "problem": "Indian investors rarely see hidden stock overlap or annual rupee fee drag across mutual funds, while active traders lose money to unverified Telegram tips, arbitrary position sizing, and unwatched stops.",
+      "problem": "Indian households rarely see true stock overlap, annual rupee fee drag, or per-PAN tax standing across family funds and demat accounts — while active traders lose money to unverified tips, arbitrary sizing, and unwatched stops.",
       "features": [
         {
-          "title": "Mutual fund look-through & tax clarity",
-          "body": "Reads your linked Zerodha account and monthly AMC disclosures to expose true company concentration across funds, equity overlap, annual Direct-plan fee savings, peer rankings, monthly fund-manager buys/sells by share count, and financial-year tax harvesting."
+          "title": "Household fund look-through, SGBs & per-PAN tax",
+          "body": "Combines direct demat shares with monthly AMC disclosures across linked family accounts to expose true company concentration, equity overlap, Direct-plan fee savings, NAV-split-adjusted fund drill-downs, secondary-market Sovereign Gold Bonds priced against MCX fair value, and per-PAN tax harvesting."
         },
         {
-          "title": "Risk-sized call execution & R-scored analysts",
-          "body": "Ingests analyst Telegram posts and TradingView alerts, ranks analysts by lower-confidence-bound average R (never raw streaks), sizes every position to your exact rupee risk budget, and places one-tap or per-book autopilot orders on your own broker."
+          "title": "Multi-account execution & R-scored analysts",
+          "body": "Ingests analyst Telegram posts and TradingView alerts, ranks analysts by lower-confidence-bound average R (never raw streaks), sizes every position to each account’s exact rupee risk budget, and executes single or parallel family trade tickets from one console."
         },
         {
-          "title": "Candle-close stops, gap cover & morning pulse",
-          "body": "Fires stops on candle closes (never wicks) with broker-side backstop orders, prices overnight gap-cover options before market shuts, calculates F&O rollover spreads, and sends an 08:35 IST brief only when something actually touches your book."
+          "title": "Candle-close stops, 24h parity & Household Pulse",
+          "body": "Fires stops on candle closes (never wicks) with broker-side backstop orders, prices overnight gap-cover options before market shut, tracks NSE & MCX parity around the clock, and sends one 08:35 IST Household Pulse only when something actually touches your book."
         }
       ],
       "architecture": [
-        "Ontology-first core: recommendations, positions, orders, books, and members are closed domain objects mutated through a single audited action path.",
-        "Dual-LLM consensus verifies every analyst post independently against open calls before filing; anything ambiguous drops to Drafts with a reason.",
+        "Ontology-first core running TypeScript natively on Node 26: recommendations, positions, orders, books, and family scopes mutate through explicit execution lifecycles with pre-send exit journaling and tag-based broker reconciliation.",
+        "Dual-LLM consensus verifies every analyst post independently against open calls before filing; anything ambiguous drops to Drafts with a reason, and per-device Privacy Mode masks personal rupee figures.",
         "Strict 4-step control ladder (Signed in → Broker linked read-only → Confirm per order → Book-by-book autopilot) powered by @pungoyal/kite-cli, pg-boss, and Postgres — never holds funds or gives advice."
       ]
     },
@@ -109,8 +109,8 @@
       "tier": "flagship",
       "badge": "E2EE P2P Stranger Chat",
       "accent": "ember",
-      "tagline": "Speak freely with a stranger — direct WebRTC P2P chat, encrypted rituals, and burn-after-reading notes.",
-      "shortDesc": "Direct browser-to-browser encrypted stranger chat that drops signaling on connect, 5 shared rituals (live & async), RAM-only burn-after-reading Dead-Drop notes, and 50 languages with full RTL — zero accounts, cookies, or logs.",
+      "tagline": "A quiet private room with a stranger — direct WebRTC P2P chat, 6 encrypted rituals, and burn-after-reading notes.",
+      "shortDesc": "Direct browser-to-browser encrypted stranger chat that drops signaling on connect, 6 shared rituals including a Web Audio Music Loom duet, RAM-only burn-after-reading bottles, 4 adaptive themes, and 50 languages with full RTL.",
       "liveUrl": "https://vesper.vaari.dev",
       "liveLabel": "Open live",
       "repoUrl": "https://github.com/pungoyal/vesper",
@@ -119,7 +119,7 @@
       "metrics": [
         { "value": "0 bytes", "label": "Disk, cookies or logs" },
         { "value": "256-byte", "label": "Padded E2EE wire frames" },
-        { "value": "50 langs", "label": "Full RTL + 5 rituals" }
+        { "value": "50 langs", "label": "Full RTL + 6 rituals" }
       ],
       "problem": "Online spaces are saturated with profiles, feeds, trackers, and server-side logs — making it hard to have an unhurried, genuinely private conversation with a stranger.",
       "features": [
@@ -128,12 +128,12 @@
           "body": "Idle tabs open zero WebSockets. On match, browsers exchange non-extractable ECDH P-256 keys inside DTLS, derive an AES-256-GCM session key via HKDF-SHA256, verify a 4-emoji + 8-hex SAS code against MITM, pad every frame to 256-byte buckets, and close the signaling socket."
         },
         {
-          "title": "5 encrypted rituals — live or async",
-          "body": "Start a conversation with Question Deck icebreakers, simultaneous Blind Reveal choices, turn-based 3-Word Story co-writing, a Shared Canvas for glowing constellations, or Ambient Room soundscapes — plus local PNG share cards."
+          "title": "6 encrypted rituals — live duets or async",
+          "body": "Jam together on Music Loom (a zero-asset Web Audio 6×16 step sequencer), sketch on a 60fps multi-brush Shared Canvas, or play Question Deck, Blind Reveal, 3-Word Story, and Ambient Room — with local Keepsake PNG cards."
         },
         {
-          "title": "Burn-after-reading RAM notes & 50 languages",
-          "body": "Leave an anonymous note encrypted in volatile server RAM under a per-boot AES-256-GCM key: atomic exchange pops and burns an earlier stranger's note before sealing yours (making self-delivery impossible), with language-preferred matching across 50 languages including RTL."
+          "title": "Burn-after-reading bottles, 4 themes & 50 languages",
+          "body": "Leave an anonymous Message in a Bottle encrypted in volatile server RAM under a per-boot AES-256-GCM key (atomic exchange makes self-delivery impossible), with timezone-adaptive Velvet Hearth / Sunlit Linen themes and language-preferred matching across 50 languages."
         }
       ],
       "architecture": [
@@ -149,37 +149,37 @@
       "tier": "flagship",
       "badge": "Multiplayer Strategy Game",
       "accent": "cobalt",
-      "tagline": "3–6 player hex settling & trading strategy game with beam-search bots and a live coach.",
-      "shortDesc": "Illustrated daylight atlas board, varied AI opponents that trade and search moves ahead, per-decision coaching, branching replays, and multiplayer — zero runtime dependencies.",
+      "tagline": "3–6 player hex settling & trading strategy game — Rust beam-search engine, zero-build web client, and live coach.",
+      "shortDesc": "Illustrated daylight atlas board, ~25× faster Rust beam-search bots that trade, 1-click unlock trades, live board cross-highlighting, procedural tabletop audio, branching replays, and passkey multiplayer.",
       "liveUrl": "https://hex.vaari.dev",
       "liveLabel": "Play live",
       "repoUrl": "https://github.com/pungoyal/hexfield",
       "screenshot": "assets/shots/hexfield.jpg",
-      "tags": ["Zero-dep Python", "Vanilla Web", "Beam-Search AI"],
+      "tags": ["Rust Engine", "Vanilla Web", "Beam-Search AI"],
       "metrics": [
-        { "value": "0", "label": "Runtime dependencies" },
+        { "value": "~25×", "label": "Rust AI & self-play speedup" },
         { "value": "3–6", "label": "Players + live coach" },
         { "value": "22", "label": "Bundled Retina atlas tiles" }
       ],
       "problem": "Most digital board games are cluttered with ads, weak bots that never negotiate trades, or zero feedback explaining why a decision cost you the game.",
       "features": [
         {
-          "title": "Strong, fair bots that trade",
-          "body": "Beam-search turn planning, multi-trade negotiation, exact wins-this-turn detection, distinct play styles, and OS CSPRNG dice — bots track only public cards and never peek at hands."
+          "title": "Strong, fair Rust bots that trade",
+          "body": "Single-crate Rust engine runs beam-search turn planning, multi-trade negotiation, exact wins-this-turn detection, and OS CSPRNG dice at ~25× the speed of Python — bots track only public cards and never peek at hands."
         },
         {
-          "title": "Built-in coach & miss reports",
-          "body": "Board-highlighted hints, income-impact previews on hover, per-decision reviews scored in fame equivalents, end-of-game miss reports, and cross-game accuracy stats."
+          "title": "Live coach, board spotlights & 1-click trades",
+          "body": "Hovering cards, income rows, or build buttons cross-highlights matching hexes, docks, and legal spots; 1-click unlock chips execute bank/dock trades straight into builds; and clickable mistake toasts jump straight to Best vs. Yours."
         },
         {
-          "title": "Daylight atlas, terminal & multiplayer",
-          "body": "SVG hex board with 22 locally bundled Retina WebP illustrations, full undo and branching replays, keyboard-first shortcuts with colour-blind Marks, a 256-colour terminal UI, and passkey multiplayer."
+          "title": "Daylight atlas, Foley audio & multiplayer",
+          "body": "SVG hex board with 22 locally bundled Retina WebP illustrations, procedural Web Audio tabletop Foley, 5-chip player telemetry, branching replays, keyboard-first colour-blind Marks, a 256-colour terminal UI, and passkey multiplayer."
         }
       ],
       "architecture": [
-        "Pure Python 3.11+ standard-library backend with zero runtime dependencies and a plain HTML/CSS/JS frontend with zero build step or external webfonts.",
-        "Adaptive 3-tier cockpit (wide-monitor 3-column desk, laptop table + study drawer, one-screen mobile) with automatic resume on reload or server restart.",
-        "Runs identically as a local CLI/web game, LAN table, or self-hosted multiplayer server at hex.vaari.dev."
+        "Single-crate Rust (Edition 2024) backend, CLI, and Axum server with bundled SQLite and pure-Rust P-256 WebAuthn — paired with a zero-build plain HTML/CSS/JS frontend and zero external webfonts.",
+        "Bit-for-bit save and seed compatibility across terminal and browser, with an adaptive 3-tier cockpit (wide-monitor 3-column desk, laptop table + study rail, one-screen mobile) and automatic resume.",
+        "Runs identically as a local CLI/web game, LAN table, or self-hosted ARM64 container at hex.vaari.dev with automated pre-deploy online SQLite backups."
       ]
     },
     {
@@ -189,8 +189,8 @@
       "tier": "flagship",
       "badge": "Rust WebAssembly Trainer",
       "accent": "emerald",
-      "tagline": "A heads-up No-Limit Hold'em exploitative trainer that runs 100% client-side in your browser.",
-      "shortDesc": "Face hidden home-game archetypes or custom-fitted friends on a zero-void decision instrument: Bayesian street funnel, 2D read compass, in-place EV spectrum priced in % of pot, and 169-hand range anatomy.",
+      "tagline": "A heads-up No-Limit Hold'em exploitative studio that runs 100% client-side in your browser.",
+      "shortDesc": "Face hidden home-game archetypes or custom-fitted friends in a Heads-Up Studio: sculptural emerald baize, 2D read compass, in-place EV spectrum, 169-hand range heatmap, and a multi-provider BYOK AI coach.",
       "liveUrl": "https://poker.vaari.dev/",
       "liveLabel": "Play live",
       "repoUrl": "https://github.com/pungoyal/poker",
@@ -204,21 +204,21 @@
       "problem": "Poker solvers are expensive, opaque desktop tools that teach abstract theory instead of helping you read and exploit real home-game players.",
       "features": [
         {
-          "title": "Zero-void decision instrument & 2D read compass",
-          "body": "Replaces empty felt with a Bayesian street funnel, a 2D Loose/Tight × Passive/Aggressive compass for reading Mystery opponents, and a Home-Game Friend Lab to fit custom bots from real logged hand counts."
+          "title": "Heads-Up Studio & 2D read compass",
+          "body": "Asymmetric 2-column studio with proportional 2K/4K/ultrawide scaling, sculptural emerald baize, a 2D Loose/Tight × Passive/Aggressive compass for reading Mystery opponents, and a Home-Game Friend Lab to fit custom bots from real logged hands."
         },
         {
-          "title": "In-place EV spectrum & response-colored range grid",
-          "body": "Before you act, Teach mode quizzes the skill you miss most; after you act, the action columns morph into an EV waterfall priced in % of pot while the 13×13 grid color-codes Fold, Call, and Raise responses."
+          "title": "In-place EV spectrum & 4-tab Intelligence Rail",
+          "body": "Before you act, Teach mode quizzes the skill you miss most; after you act, action presets and the 4-tab rail (13×13 Range, EV Spectrum, Hand Flow, Coach Log) price every option in % of pot against the opponent’s live Bayesian posterior."
         },
         {
-          "title": "Cross-session leak drills & optional Claude tutor",
-          "body": "Tracks EV bleed per 100 hands locally in IndexedDB, turns your costliest recurring mistakes into one-tap drill decks, and optionally streams engine-grounded Claude coaching using your own API key."
+          "title": "Cross-session leak drills & multi-provider AI coach",
+          "body": "Tracks EV bleed per 100 hands locally in IndexedDB, turns recurring mistakes into one-tap drill decks, and optionally streams engine-grounded coaching via your own Gemini, Claude, OpenAI, or OpenRouter key."
         }
       ],
       "architecture": [
         "Deterministic Rust rules engine, fast hand evaluator, Bayesian opponent-range inference, and EV coach compiled to WebAssembly.",
-        "Ships as a static offline-capable web app with mid-hand resume and seeded hand verification — zero server compute, hands never leave your device.",
+        "Ships as a static offline-capable PWA with mid-hand resume, seeded hand verification, and direct-browser BYOK streaming (sessionStorage by default, strict CSP) — hands never leave your device.",
         "Dual-licensed MIT/Apache-2.0 with full Rust test suite and replayable hand histories."
       ]
     },
@@ -271,11 +271,11 @@
       "accent": "emerald",
       "tagline": "Say it. It’s ordered — voice-first Zepto groceries for Indian families on Telegram.",
       "shortDesc": "Send a Hinglish voice note like \"bread aur do anda\" on Telegram: Pantry knows your brands, batches the whole family's basket, verifies every bill line-by-line, and orders safely from Zepto.",
-      "liveUrl": "https://vaari-dev.github.io/pantry/",
+      "liveUrl": "https://www.vaari.dev/pantry/",
       "liveLabel": "Visit site",
-      "repoUrl": "https://github.com/vaari-dev/pantry",
+      "repoUrl": "https://github.com/pungoyal/pantry",
       "screenshot": "assets/shots/pantry.jpg",
-      "tags": ["Python", "Local Whisper + Claude", "Zepto MCP"],
+      "tags": ["Rust", "Gemini + Voice", "Zepto MCP"],
       "metrics": [
         { "value": "Hinglish", "label": "Voice or text ordering" },
         { "value": "100%", "label": "Line-by-line bill check" },
@@ -297,9 +297,9 @@
         }
       ],
       "architecture": [
-        "Local server-side Whisper transcribes voice notes and deletes audio immediately; Claude parses intents and edits; Zepto's MCP server executes search, cart, bill check, and checkout.",
-        "Pre-write order ledger guarantees idempotency; structured Loki logs monitor service health without ever logging private message text.",
-        "Python service under vaari-dev tested with pytest and Ruff — its static site build script automatically fails CI if documentation disagrees with code."
+        "Single-binary Rust Telegram bot: Gemini Transcribe 1 turns voice notes into text (audio deleted immediately), Gemini parses Hinglish intents and basket edits, and Zepto’s MCP server executes search, cart, bill check, and checkout.",
+        "Pre-write order ledger guarantees idempotency with parallel pick-card photo uploads; native JSON Loki logs monitor service health without ever logging private message text.",
+        "Open-source Rust service tested with cargo clippy, cargo test, and end-to-end bot suites — its static site build script automatically fails CI if documentation disagrees with code."
       ]
     },
     {

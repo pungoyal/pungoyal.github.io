@@ -94,7 +94,7 @@ function homeOgHtml() {
       </div>
     </div>
     <div class="mono" style="display:flex;justify-content:space-between;border-top:1px dashed rgba(255,255,255,0.16);padding-top:14px;font-size:15px;color:#9ca6ba">
-      <span>TypeScript · Python · Rust · Java · Docker</span>
+      <span>Rust · TypeScript · Java · Docker</span>
       <span style="color:#fdba74;font-weight:700">Zero bloat · Privacy by architecture</span>
     </div>`,
     "rgba(249,115,22,0.34)",
@@ -228,10 +228,10 @@ function deckHtml() {
     .replace(/\/+$/, "");
   const ownerEmail = `${owner.emailParts.user}@${owner.emailParts.domain}`;
   const shotObjPos = {
-    alphadesk: "center 20%",
+    alphadesk: "top center",
     souvenir: "top center",
-    vesper: "center 32%",
-    hexfield: "center 22%",
+    vesper: "center 28%",
+    hexfield: "top center",
     aangan: "top center",
     poker: "top center",
     pantry: "center 24%",
@@ -420,7 +420,7 @@ function deckHtml() {
             </div>
             <div class="c-mid">
               <div class="c-title">GitHub <span class="mono" style="color:#fdba74;font-size:15px">@${esc(owner.handle)}</span></div>
-              <div class="c-sub">Open-source code for Vesper, Souvenir, Hexfield, Poker, Kite CLI, and Caddy Edge.</div>
+              <div class="c-sub">Open-source code for Vesper, Souvenir, Hexfield, Poker, Pantry, Kite CLI, and Caddy Edge.</div>
             </div>
             <span class="mono c-go" style="color:#fdba74">github.com/${esc(owner.handle)} ↗</span>
           </a>
@@ -431,7 +431,7 @@ function deckHtml() {
             </div>
             <div class="c-mid">
               <div class="c-title">vaari.dev <span class="mono" style="color:#6ee7b7;font-size:15px">@vaari-dev</span></div>
-              <div class="c-sub">Product studio home of AlphaDesk, Aangan, Pantry, and shared self-hosted infra.</div>
+              <div class="c-sub">Product studio home of AlphaDesk, Aangan, and shared self-hosted infra.</div>
             </div>
             <span class="mono c-go" style="color:#6ee7b7">github.com/vaari-dev ↗</span>
           </a>
@@ -705,7 +705,8 @@ function pngChunk(type, data) {
   return Buffer.concat([head, data, crcBuf]);
 }
 
-// Losslessly recompress an 8-bit RGB/RGBA PNG with Sub filter + zlib level 9 when Playwright's output exceeds 300 KB.
+// Recompress an 8-bit RGB/RGBA PNG with Sub filter + zlib level 9 when Playwright's output exceeds 300 KB;
+// if lossless Sub still exceeds maxBytes (WhatsApp's 300 KB OG cap), mask LSB noise (1-2 bits) until under budget.
 function recompressPngIfOversized(filePath, maxBytes = 300_000) {
   const buf = fs.readFileSync(filePath);
   if (buf.length <= maxBytes) return;
@@ -748,21 +749,29 @@ function recompressPngIfOversized(filePath, maxBytes = 300_000) {
         f === 4 ? (v + paeth(a, b, c)) & 255 : v;
     }
   }
-  const sub = Buffer.alloc(h * (stride + 1));
-  for (let y = 0; y < h; y++) {
-    sub[y * (stride + 1)] = 1;
-    for (let x = 0; x < stride; x++) {
-      const a = x >= bpp ? pixels[y * stride + x - bpp] : 0;
-      sub[y * (stride + 1) + 1 + x] = (pixels[y * stride + x] - a) & 255;
+  const encodeSub = (mask) => {
+    const sub = Buffer.alloc(h * (stride + 1));
+    for (let y = 0; y < h; y++) {
+      sub[y * (stride + 1)] = 1;
+      for (let x = 0; x < stride; x++) {
+        const cur = pixels[y * stride + x] & mask;
+        const a = x >= bpp ? pixels[y * stride + x - bpp] & mask : 0;
+        sub[y * (stride + 1) + 1 + x] = (cur - a) & 255;
+      }
     }
+    return Buffer.concat([
+      buf.subarray(0, 8),
+      pngChunk("IHDR", ihdr),
+      pngChunk("IDAT", zlib.deflateSync(sub, { level: 9 })),
+      pngChunk("IEND", Buffer.alloc(0)),
+    ]);
+  };
+  let best = encodeSub(0xff);
+  for (const mask of [0xfe, 0xfc]) {
+    if (best.length <= maxBytes) break;
+    best = encodeSub(mask);
   }
-  const out = Buffer.concat([
-    buf.subarray(0, 8),
-    pngChunk("IHDR", ihdr),
-    pngChunk("IDAT", zlib.deflateSync(sub, { level: 9 })),
-    pngChunk("IEND", Buffer.alloc(0)),
-  ]);
-  if (out.length < buf.length) fs.writeFileSync(filePath, out);
+  if (best.length < buf.length) fs.writeFileSync(filePath, best);
 }
 
 async function main() {
@@ -770,9 +779,10 @@ async function main() {
   fs.mkdirSync(ogDir, { recursive: true });
   const browser = await chromium.launch({ args: ["--no-sandbox"] });
 
-  // Optimize flagship shots to fast web sizes (< 220 KB)
-  for (const name of ["alphadesk.jpg", "souvenir.jpg", "vesper.jpg", "hexfield.jpg", "pantry.jpg"]) {
+  // Optimize oversized flagship shots to fast web sizes (< 220 KB) without degrading already-optimized files
+  for (const name of ["alphadesk.jpg", "souvenir.jpg", "vesper.jpg", "hexfield.jpg", "poker.jpg", "pantry.jpg"]) {
     const file = path.join(ROOT, "assets/shots", name);
+    if (fs.statSync(file).size <= 220_000) continue;
     const uri = imgDataUri(`assets/shots/${name}`);
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
